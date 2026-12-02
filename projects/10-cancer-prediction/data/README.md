@@ -1,5 +1,5 @@
 # Data
 
-Put these files here (they are not in the repository yet):
+The dataset used by the code in `../code/`:
 
 - `CancerPrediction_DTEnsemble.csv`

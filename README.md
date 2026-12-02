@@ -31,21 +31,18 @@ Data Analyst in Toulouse (BI, automation & AI). Each project below has its own f
 
 Projects 03, 04, 08 and 10 also include their source code in a `code/` folder.
 
-### 📂 Datasets to upload
+### 📂 Datasets
 
-The code is here, but the datasets are not. Each project below needs its file(s) uploaded before the code can run:
+Included in the repository, in each project's `data/` folder: **03** Telecom churn, **08** Mauritius forecast, **10** Cancer prediction and **16** Song emotion. Projects **14** and **15** download their data from Kaggle.
+
+Not included yet (upload before running the code):
 
 | Project | File(s) to upload | Where |
 |---------|-------------------|-------|
-| 03 Telecom churn | `churn-bigml-80.csv`, `churn-bigml-20.csv` | `projects/03-telecom-churn-prediction/data/` |
 | 04 AI vs human images | `group4.zip`, `labels_group4(in).csv` | Google Drive: `MyDrive/Ai and Big Data Project/` |
-| 08 Mauritius forecast | `Mauritius-Island-2008-2017.xlsx` | `projects/08-mauritius-airport-forecast/data/` |
-| 10 Cancer prediction | `CancerPrediction_DTEnsemble.csv` | `projects/10-cancer-prediction/data/` |
 | 12 Toulouse real estate | `project_data_real_estate_toulouse_and_suburbs.csv` | `projects/12-toulouse-real-estate-pyspark/data/` |
 | 13 CareerMatch | `Data good.xlsx` | `projects/13-careermatch-job-search/data/` |
-| 16 Song emotion | `Acoustic Features.csv` | `projects/16-music-emotion-ann/data/` |
 
-Projects 14 and 15 need no upload: they download their datasets from Kaggle.
 
 📫 ngocanhtranthi820@gmail.com · [LinkedIn](https://www.linkedin.com/in/tran-thi-ngoc-anh) · [GitHub](https://github.com/ttna82)
 

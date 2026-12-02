@@ -18,7 +18,7 @@
 
 ## Code
 
-> **📂 Dataset needed (not included).** Upload into this project's `data/` folder:
+> **✅ Dataset included** in this project's `data/` folder:
 >
 > - `data/CancerPrediction_DTEnsemble.csv`
 
