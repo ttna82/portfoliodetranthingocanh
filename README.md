@@ -1,0 +1,49 @@
+# Tran Thi Ngoc Anh · Data Analyst portfolio ✿
+
+**👉 View the deck: https://ttna82.github.io/portfoliodetranthingocanh/**
+Available in English, French and Vietnamese.
+
+Data Analyst in Toulouse (BI, automation & AI). Each project below has its own folder with a summary and the original work.
+
+| # | Project | Tools |
+|---|---------|-------|
+| 01 | [📡 Market Intelligence Hub](projects/01-market-intelligence-hub) · Master’s thesis at Skywise (Airbus) | Apps Script, Salesforce, Qlik Sense, Power BI |
+| 02 | [🥈 Credit Risk Datathon](projects/02-datathon-credit-risk) · 2nd of 30+ teams | Python, LightGBM, XGBoost, CatBoost |
+| 03 | [📞 Telecom Churn Prediction](projects/03-telecom-churn-prediction) | Python, scikit-learn, SMOTE, SHAP |
+| 04 | [🖼️ AI vs Human Image Detector](projects/04-ai-vs-human-images) | Python, scikit-learn, HistGradientBoosting |
+| 05 | [👥 HR Attrition Analytics App](projects/05-hr-attrition-app) | Python, Streamlit, scikit-learn |
+| 06 | [📦 Procurement Dashboard Mockup](projects/06-procurement-dashboard-qlik) | Qlik Sense |
+| 07 | [🏠 French Real Estate Prices](projects/07-french-real-estate-tableau) | Tableau |
+| 08 | [✈️ Mauritius Airport Traffic Forecast](projects/08-mauritius-airport-forecast) | R, SARIMA |
+| 09 | [🌍 European Trip Recommender](projects/09-european-trip-recommender) | Python, NLP, cosine similarity |
+| 10 | [🩺 Cancer Prediction](projects/10-cancer-prediction) | Python, scikit-learn |
+| 11 | [🎮 Dumb Ways to AI](projects/11-dumb-ways-to-ai) | HTML, CSS, JavaScript |
+
+### More code from my coursework
+
+| # | Project | Tools |
+|---|---------|-------|
+| 12 | [🏘️ Toulouse Real Estate with PySpark](projects/12-toulouse-real-estate-pyspark) | PySpark, Spark MLlib |
+| 13 | [💼 CareerMatch Job Search Engine](projects/13-careermatch-job-search) | R, text mining, cosine similarity |
+| 14 | [🏔️ Scene Classification with a CNN](projects/14-scene-classification-cnn) | TensorFlow / Keras |
+| 15 | [✍️ Handwritten Character Recognition](projects/15-handwritten-characters-cnn) | TensorFlow / Keras |
+| 16 | [🎵 Song Emotion Classifier](projects/16-music-emotion-ann) | TensorFlow / Keras |
+
+Projects 03, 04, 08 and 10 also include their source code in a `code/` folder.
+
+📫 ngocanhtranthi820@gmail.com · [LinkedIn](https://www.linkedin.com/in/tran-thi-ngoc-anh) · [GitHub](https://github.com/ttna82)
+
+---
+
+## Publishing
+
+The deck is a static page (`index.html` + `assets/`). Text for all three languages lives in `assets/content.js`.
+
+- **Automatic:** every push to `main` runs `.github/workflows/pages.yml`, which checks the links and deploys to GitHub Pages.
+- **One-time setup:** repository Settings → Pages → Source: **GitHub Actions** (or `python scripts/publish.py setup`).
+- **Python helper:**
+  ```bash
+  python scripts/publish.py preview   # local preview at http://localhost:8000
+  python scripts/publish.py check     # verify all linked files exist
+  python scripts/publish.py publish   # check, commit, push → deploys
+  ```

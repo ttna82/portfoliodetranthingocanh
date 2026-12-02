@@ -1,0 +1,282 @@
+
+<h2 class="sr-only">QlikSense Phase 1 operational dashboard mockup for ALA France, showing procurement KPIs, open PO tracker, supplier scorecard, and certification watchboard.</h2>
+
+<style>
+  .qs-root { font-family: var(--font-sans); background: #F0F2F5; padding: 0; }
+  .qs-topbar { background: #1F3A5F; color: #fff; padding: 10px 18px; display: flex; align-items: center; justify-content: space-between; }
+  .qs-topbar-title { font-size: 13px; font-weight: 500; letter-spacing: 0.03em; }
+  .qs-topbar-meta { font-size: 11px; color: #9BB6D4; }
+  .qs-nav { background: #17304F; display: flex; gap: 0; padding: 0 18px; }
+  .qs-tab { font-size: 11px; padding: 7px 14px; color: #9BB6D4; cursor: default; border-bottom: 2px solid transparent; }
+  .qs-tab.active { color: #fff; border-bottom-color: #4DA6FF; }
+  .qs-body { padding: 14px 16px; }
+  .qs-kpi-row { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; margin-bottom: 14px; }
+  .qs-kpi { background: #fff; border-radius: 6px; padding: 12px 14px; border: 0.5px solid #D8DCE3; }
+  .qs-kpi-label { font-size: 10px; color: #8A92A3; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+  .qs-kpi-val { font-size: 22px; font-weight: 500; color: #1A2B45; line-height: 1; }
+  .qs-kpi-delta { font-size: 10px; margin-top: 4px; }
+  .qs-kpi-delta.good { color: #2D8C5E; }
+  .qs-kpi-delta.warn { color: #C07A00; }
+  .qs-kpi-delta.bad { color: #B83333; }
+  .qs-mid-row { display: grid; grid-template-columns: 1.6fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .qs-card { background: #fff; border-radius: 6px; border: 0.5px solid #D8DCE3; overflow: hidden; }
+  .qs-card-head { background: #F7F8FB; padding: 8px 14px; display: flex; align-items: center; justify-content: space-between; border-bottom: 0.5px solid #E2E5EA; }
+  .qs-card-head-title { font-size: 11px; font-weight: 500; color: #3A4A60; }
+  .qs-card-head-tag { font-size: 10px; color: #8A92A3; }
+  .qs-table { width: 100%; font-size: 11px; border-collapse: collapse; }
+  .qs-table th { color: #8A92A3; font-weight: 500; padding: 6px 12px; text-align: left; border-bottom: 0.5px solid #E2E5EA; font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .qs-table td { padding: 7px 12px; color: #2A3548; border-bottom: 0.5px solid #F0F2F5; }
+  .qs-table tr:last-child td { border-bottom: none; }
+  .qs-table tr:hover td { background: #F7F9FC; }
+  .pill { display: inline-block; padding: 2px 7px; border-radius: 10px; font-size: 10px; font-weight: 500; }
+  .pill-green { background: #DDF3E8; color: #1D6B42; }
+  .pill-amber { background: #FEF2D6; color: #8B5700; }
+  .pill-red { background: #FDDEDE; color: #8B2020; }
+  .pill-blue { background: #DFF0FF; color: #0B4F8A; }
+  .qs-bar-wrap { padding: 10px 14px; }
+  .qs-bar-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .qs-bar-label { font-size: 11px; color: #3A4A60; width: 90px; flex-shrink: 0; }
+  .qs-bar-track { flex: 1; background: #EEF0F5; border-radius: 3px; height: 10px; overflow: hidden; }
+  .qs-bar-fill { height: 100%; border-radius: 3px; }
+  .qs-bar-pct { font-size: 10px; color: #8A92A3; width: 32px; text-align: right; }
+  .qs-bottom-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .qs-cert-row { display: flex; align-items: center; justify-content: space-between; padding: 7px 14px; border-bottom: 0.5px solid #F0F2F5; font-size: 11px; color: #2A3548; }
+  .qs-cert-row:last-child { border-bottom: none; }
+  .alert-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; margin-right: 5px; }
+  .dot-red { background: #E24B4A; }
+  .dot-amber { background: #EF9F27; }
+  .dot-green { background: #639922; }
+  .qs-kanban { display: flex; gap: 8px; padding: 10px 14px; }
+  .qs-col { flex: 1; background: #F4F6FA; border-radius: 5px; padding: 6px; }
+  .qs-col-head { font-size: 10px; font-weight: 500; color: #8A92A3; text-transform: uppercase; letter-spacing: 0.05em; padding: 2px 4px 6px; }
+  .qs-card-item { background: #fff; border-radius: 4px; padding: 7px 8px; margin-bottom: 5px; border: 0.5px solid #E2E5EA; font-size: 10px; color: #2A3548; }
+  .qs-card-item.blocked { border-left: 3px solid #E24B4A; }
+  .qs-card-item-label { font-size: 9px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 2px; }
+  .label-ops { color: #185FA5; }
+  .label-sc { color: #1D6B42; }
+  .label-qhse { color: #8B5700; }
+  .label-it { color: #7A38A8; }
+  .qs-filter-bar { display: flex; gap: 8px; align-items: center; padding: 8px 0 10px; }
+  .qs-filter-chip { font-size: 10px; padding: 3px 10px; background: #1F3A5F; color: #fff; border-radius: 12px; }
+  .qs-filter-chip-off { font-size: 10px; padding: 3px 10px; background: #EEF0F5; color: #8A92A3; border-radius: 12px; }
+  .qs-filter-label { font-size: 10px; color: #8A92A3; }
+</style>
+
+<div class="qs-root">
+  <div class="qs-topbar">
+    <div>
+      <div class="qs-topbar-title">ALA France · Procurement & Supply Chain Operations</div>
+      <div class="qs-topbar-meta">QlikSense · Phase 1 View · Last reload: today 07:42</div>
+    </div>
+    <div style="display:flex;gap:6px;align-items:center;">
+      <span style="font-size:10px;color:#9BB6D4;">Week 15, 2026</span>
+      <div style="width:8px;height:8px;border-radius:50%;background:#2D8C5E;margin-left:8px;"></div>
+      <span style="font-size:10px;color:#9BB6D4;">Live</span>
+    </div>
+  </div>
+
+  <div class="qs-nav">
+    <div class="qs-tab active">Overview</div>
+    <div class="qs-tab">Open POs</div>
+    <div class="qs-tab">Supplier Scorecard</div>
+    <div class="qs-tab">Certifications</div>
+    <div class="qs-tab">Action Board</div>
+  </div>
+
+  <div class="qs-body">
+
+    <div class="qs-filter-bar">
+      <span class="qs-filter-label">Filters:</span>
+      <span class="qs-filter-chip">All Suppliers</span>
+      <span class="qs-filter-chip-off">Fasteners</span>
+      <span class="qs-filter-chip-off">Hydraulics</span>
+      <span class="qs-filter-chip-off">Avionics</span>
+      <span class="qs-filter-chip-off">AOG only</span>
+    </div>
+
+    <div class="qs-kpi-row">
+      <div class="qs-kpi">
+        <div class="qs-kpi-label">Open POs</div>
+        <div class="qs-kpi-val">143</div>
+        <div class="qs-kpi-delta warn">▲ 12 vs last week</div>
+      </div>
+      <div class="qs-kpi">
+        <div class="qs-kpi-label">Overdue POs</div>
+        <div class="qs-kpi-val" style="color:#B83333;">17</div>
+        <div class="qs-kpi-delta bad">▲ 4 new today</div>
+      </div>
+      <div class="qs-kpi">
+        <div class="qs-kpi-label">On-time Receipt (90d)</div>
+        <div class="qs-kpi-val">84%</div>
+        <div class="qs-kpi-delta good">▲ +2% vs prior period</div>
+      </div>
+      <div class="qs-kpi">
+        <div class="qs-kpi-label">Certs Expiring ≤60d</div>
+        <div class="qs-kpi-val" style="color:#C07A00;">6</div>
+        <div class="qs-kpi-delta warn">2 in red zone ≤30d</div>
+      </div>
+    </div>
+
+    <div class="qs-mid-row">
+      <div class="qs-card">
+        <div class="qs-card-head">
+          <span class="qs-card-head-title">Open PO tracker</span>
+          <span class="qs-card-head-tag">Showing 8 of 143 — sorted by due date</span>
+        </div>
+        <table class="qs-table">
+          <thead>
+            <tr>
+              <th>PO Number</th>
+              <th>Supplier</th>
+              <th>Category</th>
+              <th>Due</th>
+              <th>Value (€)</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>4500187321</td><td>Lisi Aerospace</td><td>Fasteners</td><td>Apr 09</td><td>12,400</td><td><span class="pill pill-red">Overdue</span></td></tr>
+            <tr><td>4500187455</td><td>Parker Hannifin</td><td>Hydraulics</td><td>Apr 10</td><td>38,750</td><td><span class="pill pill-amber">Unconfirmed</span></td></tr>
+            <tr><td>4500187210</td><td>Safran Aero</td><td>Seals</td><td>Apr 11</td><td>9,200</td><td><span class="pill pill-green">Confirmed</span></td></tr>
+            <tr><td>4500187500</td><td>Heico Corp</td><td>Avionics</td><td>Apr 14</td><td>67,000</td><td><span class="pill pill-green">Confirmed</span></td></tr>
+            <tr><td>4500186990</td><td>Moog Inc</td><td>Hydraulics</td><td>Apr 14</td><td>44,100</td><td><span class="pill pill-red">Overdue</span></td></tr>
+            <tr><td>4500187612</td><td>Lisi Aerospace</td><td>Fasteners</td><td>Apr 16</td><td>8,600</td><td><span class="pill pill-blue">In Transit</span></td></tr>
+            <tr><td>4500187700</td><td>Ducommun</td><td>Structures</td><td>Apr 17</td><td>21,300</td><td><span class="pill pill-green">Confirmed</span></td></tr>
+            <tr><td>4500187810</td><td>Trelleborg</td><td>Seals</td><td>Apr 21</td><td>5,400</td><td><span class="pill pill-amber">Unconfirmed</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="qs-card">
+        <div class="qs-card-head">
+          <span class="qs-card-head-title">Supplier delivery performance (90d)</span>
+          <span class="qs-card-head-tag">On-time rate by supplier</span>
+        </div>
+        <div class="qs-bar-wrap" style="padding-top:12px;">
+          <div class="qs-bar-row">
+            <span class="qs-bar-label">Safran Aero</span>
+            <div class="qs-bar-track"><div class="qs-bar-fill" style="width:96%;background:#639922;"></div></div>
+            <span class="qs-bar-pct">96%</span>
+          </div>
+          <div class="qs-bar-row">
+            <span class="qs-bar-label">Heico Corp</span>
+            <div class="qs-bar-track"><div class="qs-bar-fill" style="width:91%;background:#639922;"></div></div>
+            <span class="qs-bar-pct">91%</span>
+          </div>
+          <div class="qs-bar-row">
+            <span class="qs-bar-label">Lisi Aerospace</span>
+            <div class="qs-bar-track"><div class="qs-bar-fill" style="width:88%;background:#97C459;"></div></div>
+            <span class="qs-bar-pct">88%</span>
+          </div>
+          <div class="qs-bar-row">
+            <span class="qs-bar-label">Ducommun</span>
+            <div class="qs-bar-track"><div class="qs-bar-fill" style="width:83%;background:#EF9F27;"></div></div>
+            <span class="qs-bar-pct">83%</span>
+          </div>
+          <div class="qs-bar-row">
+            <span class="qs-bar-label">Trelleborg</span>
+            <div class="qs-bar-track"><div class="qs-bar-fill" style="width:79%;background:#EF9F27;"></div></div>
+            <span class="qs-bar-pct">79%</span>
+          </div>
+          <div class="qs-bar-row">
+            <span class="qs-bar-label">Parker Hannifin</span>
+            <div class="qs-bar-track"><div class="qs-bar-fill" style="width:71%;background:#E24B4A;"></div></div>
+            <span class="qs-bar-pct">71%</span>
+          </div>
+          <div class="qs-bar-row">
+            <span class="qs-bar-label">Moog Inc</span>
+            <div class="qs-bar-track"><div class="qs-bar-fill" style="width:63%;background:#E24B4A;"></div></div>
+            <span class="qs-bar-pct">63%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qs-bottom-row">
+      <div class="qs-card">
+        <div class="qs-card-head">
+          <span class="qs-card-head-title">Certification & contract expiry watchboard</span>
+          <span class="qs-card-head-tag">Next 90 days</span>
+        </div>
+        <div class="qs-cert-row" style="font-weight:500;background:#FEF2D6;">
+          <span><span class="alert-dot dot-red"></span>Parker Hannifin — AS9100 Rev D</span>
+          <span style="color:#B83333;font-size:10px;">Expires Apr 22 · 14d</span>
+        </div>
+        <div class="qs-cert-row" style="background:#FEF2D6;">
+          <span><span class="alert-dot dot-red"></span>Moog Inc — NADCAP Heat Treat</span>
+          <span style="color:#B83333;font-size:10px;">Expires Apr 30 · 22d</span>
+        </div>
+        <div class="qs-cert-row" style="background:#FFFBF0;">
+          <span><span class="alert-dot dot-amber"></span>Lisi Aerospace — EN9120</span>
+          <span style="color:#8B5700;font-size:10px;">Expires May 18 · 40d</span>
+        </div>
+        <div class="qs-cert-row" style="background:#FFFBF0;">
+          <span><span class="alert-dot dot-amber"></span>Trelleborg — EASA Form 1</span>
+          <span style="color:#8B5700;font-size:10px;">Expires May 31 · 53d</span>
+        </div>
+        <div class="qs-cert-row">
+          <span><span class="alert-dot dot-green"></span>Safran Aero — ISO 9001</span>
+          <span style="color:#1D6B42;font-size:10px;">Expires Jul 14 · 97d</span>
+        </div>
+        <div class="qs-cert-row">
+          <span><span class="alert-dot dot-green"></span>Ducommun — AS9100 Rev D</span>
+          <span style="color:#1D6B42;font-size:10px;">Expires Aug 02 · 116d</span>
+        </div>
+      </div>
+
+      <div class="qs-card">
+        <div class="qs-card-head">
+          <span class="qs-card-head-title">Project & action board</span>
+          <span class="qs-card-head-tag">4 teams · 11 actions open</span>
+        </div>
+        <div class="qs-kanban">
+          <div class="qs-col">
+            <div class="qs-col-head">To Start</div>
+            <div class="qs-card-item">
+              <div class="qs-card-item-label label-it">IT / Digital</div>
+              QlikSense SSE Python config
+            </div>
+            <div class="qs-card-item">
+              <div class="qs-card-item-label label-sc">Supply Chain</div>
+              AirSupply Z-table mapping
+            </div>
+          </div>
+          <div class="qs-col">
+            <div class="qs-col-head">In Progress</div>
+            <div class="qs-card-item">
+              <div class="qs-card-item-label label-ops">Operations</div>
+              SharePoint file migration
+            </div>
+            <div class="qs-card-item">
+              <div class="qs-card-item-label label-sc">Supply Chain</div>
+              Supplier master cert update
+            </div>
+            <div class="qs-card-item">
+              <div class="qs-card-item-label label-it">IT / Digital</div>
+              RFC/BAPI access verify
+            </div>
+          </div>
+          <div class="qs-col">
+            <div class="qs-col-head">Blocked</div>
+            <div class="qs-card-item blocked">
+              <div class="qs-card-item-label label-qhse">QHSE</div>
+              Parker cert renewal — awaiting supplier
+            </div>
+          </div>
+          <div class="qs-col">
+            <div class="qs-col-head">Done</div>
+            <div class="qs-card-item">
+              <div class="qs-card-item-label label-ops">Operations</div>
+              SAP alert rules configured
+            </div>
+            <div class="qs-card-item">
+              <div class="qs-card-item-label label-it">IT / Digital</div>
+              QlikSense MM connector live
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

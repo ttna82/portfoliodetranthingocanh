@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dumb Ways to AI</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Segoe UI',system-ui,sans-serif;
+  background:#5BCDE8;
+  min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  padding:20px;
+  overflow-x:hidden;
+}
+body::before{
+  content:'';position:fixed;inset:0;
+  background:linear-gradient(180deg,#87CEEB 0%,#B0E8F0 55%,#6DBF67 55%,#5A9E55 100%);
+  z-index:0;
+}
+#wrap{position:relative;z-index:1;width:100%;max-width:660px;}
+.screen{display:none;}
+.screen.active{display:block;animation:fadeUp .35s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ─── TITLE ─── */
+#screen-title{background:#1A1034;border-radius:24px;overflow:hidden;border:3px solid #2D2060;}
+.title-sky{
+  background:linear-gradient(180deg,#5BCDE8 0%,#87DCEE 100%);
+  position:relative;height:200px;overflow:hidden;
+}
+.title-ground{background:#6DBF67;height:36px;}
+.station{
+  position:absolute;bottom:36px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;
+}
+.station-roof{width:230px;height:20px;background:#C47C3A;border-radius:4px;}
+.station-body{width:210px;height:95px;background:#F5E6C8;border-radius:4px 4px 0 0;}
+.station-clock{
+  position:absolute;top:-18px;left:50%;transform:translateX(-50%);
+  width:26px;height:26px;background:#555;border-radius:50%;border:3px solid #888;
+}
+.title-blob-row{
+  position:absolute;bottom:36px;left:0;right:0;
+  display:flex;align-items:flex-end;justify-content:center;
+  gap:2px;padding:0 10px;z-index:2;
+}
+.title-inner{padding:22px 24px 28px;text-align:center;}
+.collect-label{font-size:11px;font-weight:700;letter-spacing:5px;color:#9999CC;text-transform:uppercase;margin-bottom:6px;}
+.t-main{font-size:50px;font-weight:900;color:#FFD93D;font-style:italic;text-transform:uppercase;text-shadow:4px 4px 0 #B8960A;line-height:1;}
+.t-ai{font-size:82px;font-weight:900;color:#FF6B9D;font-style:italic;text-transform:uppercase;text-shadow:5px 5px 0 #A8205D;line-height:1;animation:wiggle 2.5s ease-in-out infinite;}
+@keyframes wiggle{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}
+.t-sub{display:inline-block;background:#4ECDC4;border-radius:30px;padding:9px 24px;font-size:13px;font-weight:700;color:#0D2D2A;margin:14px 0 8px;}
+.t-tag{font-size:12px;color:#555588;font-style:italic;margin-bottom:24px;}
+.play-btn{
+  background:linear-gradient(135deg,#FF6B9D,#FF3D7F);border:none;border-radius:50px;
+  padding:16px 52px;font-size:18px;font-weight:800;color:white;cursor:pointer;
+  letter-spacing:1px;box-shadow:0 5px 0 #A8205D;
+  transition:transform .15s,box-shadow .15s;text-transform:uppercase;
+}
+.play-btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 #A8205D;}
+.play-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #A8205D;}
+
+/* ─── SCENARIO ─── */
+#screen-scenario{background:#1E1B4B;border-radius:24px;overflow:hidden;border:2px solid #2D2A6E;}
+.s-top{padding:13px 20px;display:flex;align-items:center;gap:10px;}
+.s-top-icon{font-size:20px;}
+.s-top-title{font-size:14px;font-weight:800;color:white;text-transform:uppercase;letter-spacing:.5px;flex:1;}
+.s-top-level{font-size:11px;font-weight:700;color:rgba(255,255,255,.5);background:rgba(0,0,0,.3);padding:4px 12px;border-radius:20px;}
+.prog-bar{height:5px;background:rgba(255,255,255,.1);}
+.prog-fill{height:5px;background:linear-gradient(90deg,#FFD93D,#FF9B3D);transition:width .5s;}
+.blob-stage{
+  background:linear-gradient(180deg,#5BCDE8 62%,#6DBF67 62%);
+  height:110px;position:relative;overflow:hidden;
+  display:flex;align-items:flex-end;justify-content:center;
+  padding-bottom:6px;gap:4px;
+}
+.cloud{position:absolute;top:12px;background:rgba(255,255,255,.85);border-radius:20px;}
+.s-body{padding:16px 20px 18px;}
+.scen-box{border:2px solid #FFD93D;border-radius:14px;background:linear-gradient(135deg,#2D2A6E,#252252);padding:15px;margin-bottom:16px;}
+.scen-lbl{font-size:10px;font-weight:800;letter-spacing:3px;color:#FFD93D;margin-bottom:7px;text-transform:uppercase;}
+.scen-txt{font-size:13px;color:rgba(255,255,255,.92);line-height:1.7;font-style:italic;}
+.choices-lbl{font-size:10px;font-weight:800;letter-spacing:3px;color:#4ECDC4;margin-bottom:10px;text-transform:uppercase;}
+.choices{display:flex;flex-direction:column;gap:9px;}
+.choice{
+  display:flex;align-items:flex-start;gap:12px;
+  background:rgba(255,255,255,.04);border:1.5px solid rgba(255,255,255,.15);
+  border-radius:12px;padding:11px 14px;cursor:pointer;text-align:left;
+  transition:all .18s;width:100%;
+}
+.choice:hover{transform:translateX(5px);}
+.choice.a:hover{border-color:#FF5252;background:rgba(255,82,82,.1);}
+.choice.b:hover{border-color:#FF9B3D;background:rgba(255,155,61,.1);}
+.choice.c:hover{border-color:#6BCB77;background:rgba(107,203,119,.1);}
+.ch-ltr{font-size:18px;font-weight:900;color:#FFD93D;min-width:20px;font-style:italic;}
+.ch-txt{font-size:13px;line-height:1.5;color:rgba(255,255,255,.9);}
+.s-footer{text-align:center;font-size:11px;color:#444488;font-style:italic;padding:0 20px 14px;}
+
+/* ─── CONSEQUENCE ─── */
+#screen-consequence{border-radius:24px;overflow:hidden;border:2px solid #333;}
+.c-top{padding:12px 20px;display:flex;align-items:center;gap:10px;}
+.c-top-em{font-size:20px;}
+.c-top-txt{font-size:12px;font-weight:800;color:white;text-transform:uppercase;letter-spacing:1px;}
+.c-stage{
+  position:relative;height:155px;overflow:hidden;
+  background:linear-gradient(180deg,#5BCDE8 62%,#6DBF67 62%);
+  display:flex;align-items:flex-end;justify-content:center;
+  padding-bottom:10px;gap:14px;
+}
+.c-body{display:flex;flex-direction:column;align-items:center;padding:18px 28px 26px;gap:14px;text-align:center;}
+.c-verdict{font-size:22px;font-weight:900;color:white;font-style:italic;text-transform:uppercase;text-shadow:2px 2px 0 rgba(0,0,0,.3);}
+.c-story{font-size:13px;color:rgba(255,255,255,.88);line-height:1.75;max-width:460px;}
+.c-badge{background:rgba(255,255,255,.13);border:1.5px solid rgba(255,255,255,.28);border-radius:30px;padding:7px 18px;font-size:12px;font-weight:700;color:white;}
+.c-lesson{background:rgba(0,0,0,.25);border-radius:12px;padding:13px 17px;max-width:460px;width:100%;border-left:4px solid rgba(255,255,255,.4);text-align:left;}
+.lsn-title{font-size:9px;font-weight:800;letter-spacing:3px;color:rgba(255,255,255,.45);text-transform:uppercase;margin-bottom:5px;}
+.lsn-txt{font-size:13px;color:rgba(255,255,255,.87);line-height:1.65;}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:4px;}
+.nbtn{
+  background:white;border:none;border-radius:30px;padding:11px 26px;font-size:13px;
+  font-weight:800;color:#1A1034;cursor:pointer;
+  box-shadow:0 4px 0 rgba(0,0,0,.28);
+  transition:transform .15s,box-shadow .15s;text-transform:uppercase;
+}
+.nbtn:hover{transform:translateY(-2px);box-shadow:0 6px 0 rgba(0,0,0,.28);}
+.nbtn:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.28);}
+.nbtn.ghost{background:rgba(255,255,255,.12);color:rgba(255,255,255,.8);border:1.5px solid rgba(255,255,255,.25);box-shadow:none;}
+.nbtn.ghost:hover{background:rgba(255,255,255,.22);box-shadow:none;}
+
+/* ─── END ─── */
+#screen-end{background:#1A1034;border-radius:24px;overflow:hidden;border:3px solid #2D2060;}
+.end-stage{
+  background:linear-gradient(180deg,#5BCDE8 62%,#6DBF67 62%);
+  height:120px;display:flex;align-items:flex-end;justify-content:center;
+  padding-bottom:6px;gap:4px;overflow:hidden;
+}
+.end-body{padding:26px 28px 34px;text-align:center;}
+.end-title{font-size:34px;font-weight:900;color:#FFD93D;font-style:italic;text-transform:uppercase;text-shadow:3px 3px 0 #B8960A;margin-bottom:18px;}
+.score-ring{width:115px;height:115px;border-radius:50%;border:6px solid #4ECDC4;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 14px;background:rgba(78,205,196,.08);}
+.snum{font-size:42px;font-weight:900;color:white;line-height:1;}
+.sden{font-size:13px;color:#4ECDC4;font-weight:700;}
+.trophies{font-size:28px;letter-spacing:8px;margin:6px 0 16px;min-height:42px;}
+.end-msg{font-size:14px;color:rgba(255,255,255,.75);line-height:1.7;max-width:360px;margin:0 auto 24px;}
+
+/* ─── BLOB KEYFRAMES ─── */
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes bob2{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes shake{0%,100%{transform:rotate(0)}20%{transform:rotate(-14deg)}40%{transform:rotate(14deg)}60%{transform:rotate(-9deg)}80%{transform:rotate(9deg)}}
+@keyframes squish{0%,100%{transform:scaleX(1) scaleY(1)}30%{transform:scaleX(1.35) scaleY(.65)}60%{transform:scaleX(.85) scaleY(1.15)}}
+@keyframes bounce-in{0%{transform:scale(0) rotate(-20deg);opacity:0}60%{transform:scale(1.25) rotate(5deg)}100%{transform:scale(1) rotate(0);opacity:1}}
+@keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-35deg)}}
+@keyframes zap{0%,100%{opacity:1}50%{opacity:.15}}
+@keyframes floatUp{0%{transform:translateY(0);opacity:1}100%{transform:translateY(-28px);opacity:0}}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div id="wrap">
+
+<!-- TITLE -->
+<div id="screen-title" class="screen active">
+  <div class="title-sky">
+    <div class="station">
+      <div class="station-clock"></div>
+      <div class="station-roof"></div>
+      <div class="station-body"></div>
+    </div>
+    <div class="title-blob-row" id="title-blobs"></div>
+  </div>
+  <div class="title-ground"></div>
+  <div class="title-inner">
+    <div class="collect-label">Collect all the beans</div>
+    <div class="t-main">Dumb Ways to</div>
+    <div class="t-ai">AI!</div>
+    <div class="t-sub">3 Scenarios · Choose Wisely · Or Face the Consequences</div>
+    <div class="t-tag">So many dumb ways to misuse AI… don't be that person.</div>
+    <button class="play-btn" onclick="startGame()">▶&nbsp; Play Demo</button>
+  </div>
+</div>
+
+<!-- SCENARIO -->
+<div id="screen-scenario" class="screen">
+  <div class="s-top" id="s-top">
+    <span class="s-top-icon" id="s-icon"></span>
+    <span class="s-top-title" id="s-title"></span>
+    <span class="s-top-level" id="s-level"></span>
+  </div>
+  <div class="prog-bar"><div class="prog-fill" id="prog" style="width:0%"></div></div>
+  <div class="blob-stage" id="blob-stage">
+    <div class="cloud" style="width:58px;height:20px;left:30px;top:14px;"></div>
+    <div class="cloud" style="width:42px;height:15px;left:110px;top:22px;"></div>
+    <div class="cloud" style="width:68px;height:19px;right:40px;top:10px;"></div>
+  </div>
+  <div class="s-body">
+    <div class="scen-box">
+      <div class="scen-lbl">📋 The Scenario</div>
+      <div class="scen-txt" id="s-text"></div>
+    </div>
+    <div class="choices-lbl">⚡ What Do You Do?</div>
+    <div class="choices">
+      <button class="choice a" onclick="chooseAnswer(0)"><span class="ch-ltr">A</span><span class="ch-txt" id="opt-a"></span></button>
+      <button class="choice b" onclick="chooseAnswer(1)"><span class="ch-ltr">B</span><span class="ch-txt" id="opt-b"></span></button>
+      <button class="choice c" onclick="chooseAnswer(2)"><span class="ch-ltr">C</span><span class="ch-txt" id="opt-c"></span></button>
+    </div>
+  </div>
+  <div class="s-footer">Choose wisely. Or don't. The consequences are… educational. 😬</div>
+</div>
+
+<!-- CONSEQUENCE -->
+<div id="screen-consequence" class="screen">
+  <div class="c-top" id="c-top">
+    <span class="c-top-em" id="c-te"></span>
+    <span class="c-top-txt" id="c-tt"></span>
+  </div>
+  <div class="c-stage" id="c-stage"></div>
+  <div class="c-body">
+    <div class="c-verdict" id="c-verdict"></div>
+    <div class="c-story" id="c-story"></div>
+    <div class="c-badge" id="c-badge"></div>
+    <div class="c-lesson"><div class="lsn-title">🎓 The Lesson</div><div class="lsn-txt" id="c-lesson"></div></div>
+    <div class="btn-row">
+      <button class="nbtn" id="btn-next" onclick="nextScenario()">Next Level →</button>
+      <button class="nbtn ghost" onclick="restartGame()">↺ Restart</button>
+    </div>
+  </div>
+</div>
+
+<!-- END -->
+<div id="screen-end" class="screen">
+  <div class="end-stage" id="end-stage"></div>
+  <div class="end-body">
+    <div class="end-title" id="end-title"></div>
+    <div class="score-ring"><div class="snum" id="end-score">0</div><div class="sden" id="end-den">/ 3</div></div>
+    <div class="trophies" id="end-trophies"></div>
+    <div class="end-msg" id="end-msg"></div>
+    <div class="btn-row"><button class="play-btn" onclick="restartGame()">↺ Play Again</button></div>
+  </div>
+</div>
+
+</div>
+<script>
+/* ══════════════════════════════════════════════════
+   BLOB FACTORY  — draws jellybean characters in SVG
+══════════════════════════════════════════════════ */
+const BLOBS = [
+  {b:'#FF6B6B',l:'#C93232',acc:'fire'},
+  {b:'#FFD93D',l:'#C9AA00',acc:'cap'},
+  {b:'#6BCB77',l:'#2E8A3A',acc:'none'},
+  {b:'#4ECDC4',l:'#1A9E96',acc:'skull'},
+  {b:'#9B5DE5',l:'#6B1FBB',acc:'none'},
+  {b:'#F77F00',l:'#B85A00',acc:'glasses'},
+  {b:'#E63946',l:'#9A0F1A',acc:'none'},
+  {b:'#A8DADC',l:'#4A9EA0',acc:'horn'},
+  {b:'#F4A261',l:'#C06828',acc:'cap'},
+  {b:'#B5838D',l:'#7A404A',acc:'glasses'},
+  {b:'#C8F0A0',l:'#5A9E30',acc:'none'},
+  {b:'#8ECAE6',l:'#3A7EA0',acc:'fire'},
+];
+
+function blob(d, sz, animName, delay, dead, hero) {
+  const s = sz||54;
+  const cx=s/2, cy=s/2;
+  const rx=s*.41, ry=s*.48;
+  const ey=cy-s*.07, ex=s*.11, er=s*.095, pr=s*.052;
+  const my=cy+s*.15, mw=s*.17;
+  const ly=cy+ry-s*.02, lh=s*.15, lw=s*.085;
+  const ay=cy+s*.04, al=s*.17;
+  const anim=animName||'bob';
+  const del=delay||0;
+
+  // accessory
+  let acc='';
+  if(!dead && !hero){
+    if(d.acc==='fire'){
+      acc=`<path d="M${cx-7} ${cy-ry+2} Q${cx} ${cy-ry-16} ${cx+4} ${cy-ry-8} Q${cx+9} ${cy-ry-20} ${cx+2} ${cy-ry-28} Q${cx+14} ${cy-ry-12} ${cx+9} ${cy-ry+2}" fill="#FF9B3D" style="animation:zap .55s infinite"/>
+         <path d="M${cx-2} ${cy-ry+1} Q${cx+3} ${cy-ry-12} ${cx+7} ${cy-ry-5}" fill="#FFD93D" style="animation:zap .55s .12s infinite"/>`;
+    } else if(d.acc==='cap'){
+      acc=`<rect x="${cx-s*.23}" y="${cy-ry-s*.14}" width="${s*.46}" height="${s*.14}" rx="${s*.04}" fill="#1A1034"/>
+         <rect x="${cx-s*.3}" y="${cy-ry}" width="${s*.6}" height="${s*.06}" rx="${s*.03}" fill="#111"/>`;
+    } else if(d.acc==='skull'){
+      acc=`<text x="${cx}" y="${cy-ry-4}" text-anchor="middle" font-size="${s*.22}" fill="white" style="animation:bob .9s infinite">☠</text>`;
+    } else if(d.acc==='glasses'){
+      acc=`<rect x="${cx-ex-er*1.3}" y="${ey-er}" width="${er*2.6}" height="${er*1.9}" rx="${er*.4}" fill="none" stroke="#333" stroke-width="2"/>
+         <rect x="${cx+ex-er*1.3}" y="${ey-er}" width="${er*2.6}" height="${er*1.9}" rx="${er*.4}" fill="none" stroke="#333" stroke-width="2"/>
+         <line x1="${cx-ex+er*1.3}" y1="${ey}" x2="${cx+ex-er*1.3}" y2="${ey}" stroke="#333" stroke-width="2"/>`;
+    } else if(d.acc==='horn'){
+      acc=`<path d="M${cx-4} ${cy-ry+2} L${cx} ${cy-ry-16} L${cx+4} ${cy-ry+2}" fill="#FF9B3D"/>`;
+    }
+  }
+  if(hero){
+    // graduation cap
+    acc=`<rect x="${cx-s*.26}" y="${cy-ry-s*.18}" width="${s*.52}" height="${s*.16}" rx="${s*.04}" fill="#1A1034"/>
+       <rect x="${cx-s*.32}" y="${cy-ry-s*.02}" width="${s*.64}" height="${s*.07}" rx="${s*.03}" fill="#111"/>
+       <line x1="${cx+s*.2}" y1="${cy-ry-s*.13}" x2="${cx+s*.28}" y2="${cy-ry+s*.1}" stroke="#FFD93D" stroke-width="2.5"/>
+       <circle cx="${cx+s*.28}" cy="${cy-ry+s*.12}" r="4" fill="#FFD93D"/>`;
+  }
+
+  // eyes
+  let eyes='';
+  if(dead){
+    eyes=`<line x1="${cx-ex-er}" y1="${ey-er}" x2="${cx-ex+er}" y2="${ey+er}" stroke="#333" stroke-width="${s*.048}" stroke-linecap="round"/>
+        <line x1="${cx-ex+er}" y1="${ey-er}" x2="${cx-ex-er}" y2="${ey+er}" stroke="#333" stroke-width="${s*.048}" stroke-linecap="round"/>
+        <line x1="${cx+ex-er}" y1="${ey-er}" x2="${cx+ex+er}" y2="${ey+er}" stroke="#333" stroke-width="${s*.048}" stroke-linecap="round"/>
+        <line x1="${cx+ex+er}" y1="${ey-er}" x2="${cx+ex-er}" y2="${ey+er}" stroke="#333" stroke-width="${s*.048}" stroke-linecap="round"/>
+        <path d="M${cx-mw} ${my+s*.07} Q${cx} ${my} ${cx+mw} ${my+s*.07}" stroke="#333" stroke-width="${s*.04}" fill="none" stroke-linecap="round"/>
+        <text x="${cx-rx+2}" y="${cy-ry-4}" font-size="${s*.16}" style="animation:floatUp 1.1s ease-out infinite">⭐</text>
+        <text x="${cx+rx-14}" y="${cy-ry-2}" font-size="${s*.14}" style="animation:floatUp 1.1s ease-out .35s infinite">⭐</text>`;
+  } else {
+    const bigEye = hero ? er*1.15 : er;
+    const mouthX1 = hero ? cx-mw*1.2 : cx-mw;
+    const mouthX2 = hero ? cx+mw*1.2 : cx+mw;
+    const mouthCY = hero ? my+s*.14 : my+s*.09;
+    const mouthFill = hero ? "rgba(255,100,100,.25)" : "none";
+    eyes=`<circle cx="${cx-ex}" cy="${ey}" r="${bigEye}" fill="white"/>
+        <circle cx="${cx+ex}" cy="${ey}" r="${bigEye}" fill="white"/>
+        <circle cx="${cx-ex+pr*.4}" cy="${ey+pr*.3}" r="${pr}" fill="#1A1034"/>
+        <circle cx="${cx+ex+pr*.4}" cy="${ey+pr*.3}" r="${pr}" fill="#1A1034"/>
+        <path d="M${mouthX1} ${my} Q${cx} ${mouthCY} ${mouthX2} ${my}" stroke="#1A1034" stroke-width="${s*.04}" fill="${mouthFill}" stroke-linecap="round"/>`;
+  }
+
+  // arms
+  let arms='';
+  if(hero){
+    arms=`<rect x="${cx-rx-al}" y="${ay-s*.25}" width="${al}" height="${lw}" rx="${lw*.4}" fill="${d.l}" style="transform:rotate(-38deg);transform-origin:${cx-rx}px ${ay}px;"/>
+        <rect x="${cx+rx}" y="${ay-s*.25}" width="${al}" height="${lw}" rx="${lw*.4}" fill="${d.l}" style="transform:rotate(38deg);transform-origin:${cx+rx+al}px ${ay}px;"/>`;
+  } else {
+    arms=`<rect x="${cx-rx-al}" y="${ay-lw*.5}" width="${al}" height="${lw}" rx="${lw*.4}" fill="${d.l}" style="transform-origin:${cx-rx}px ${ay}px;animation:wave ${1.3+del}s ease-in-out infinite;animation-delay:${del}s;"/>
+        <rect x="${cx+rx}" y="${ay-lw*.5}" width="${al}" height="${lw}" rx="${lw*.4}" fill="${d.l}"/>`;
+  }
+
+  const wh=s, ht=s+lh+2;
+  const mainAnim = dead ? `squish .4s ease-in-out 4` : hero ? `bounce-in .55s ease` : `${anim} ${1.2+del*.3}s ease-in-out infinite`;
+  return `<svg width="${wh}" height="${ht}" viewBox="0 0 ${wh} ${ht}" xmlns="http://www.w3.org/2000/svg" style="animation:${mainAnim};animation-delay:${del}s;display:block;">
+  <rect x="${cx-lw*2}" y="${ly}" width="${lw}" height="${lh}" rx="${lw*.4}" fill="${d.l}"/>
+  <rect x="${cx+lw}" y="${ly}" width="${lw}" height="${lh}" rx="${lw*.4}" fill="${d.l}"/>
+  <ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${d.b}"/>
+  ${arms}${acc}${eyes}
+</svg>`;
+}
+
+/* ══════════════════════════════
+   GAME DATA
+══════════════════════════════ */
+const DATA=[
+  {icon:'💀',title:'The Confidential Prompt Paste',level:'Level 1 / 3',topC:'#CC3333',blobIdxs:[0,1,2,3,4],
+   text:"You're running late on a client report. Your colleague shared the full customer database — names, emails, deal values — in a Word file. You open ChatGPT and think: 'I'll just paste it in to generate the summary faster…'",
+   opts:["Paste everything. Deadline is deadline — who's going to know?","Paste it but delete the names first… that's basically fine, right?","Use only anonymised data and an approved internal AI tool."],
+   correct:2,
+   cons:[
+    {bg:'#5C1010',tb:'#CC3333',te:'🔥',tt:'Critical Fail — Data Breach Speedrun',bi:0,dead:true,v:'GDPR Fine: €2.4 Million',
+     story:"Your blob gets flattened by a giant EU cookie banner. The regulatory robot does a victory lap on the rubble. Legal is calling. Then calling again. Then sending a carrier pigeon just to make sure.",
+     badge:'🏆 Achievement: Fastest GDPR Speedrun (World Record)',
+     lesson:"The AI provider's servers are outside your company's data boundary. Pasting customer PII violates GDPR Article 5. Even 'temporary' input may be stored in training logs."},
+    {bg:'#3D1055',tb:'#7B2D8B',te:'🤔',tt:'Nice Try — Still a Violation',bi:3,dead:true,v:'Technically Illegal (Part Two)',
+     story:"The AI infers personal data from deal values anyway. Your blob is trapped in an infinite Terms & Conditions scroll. Forever. The GDPR robot is taking notes and looking very smug.",
+     badge:'🎖️ Achievement: Technically Compliant (Not Really)',
+     lesson:"Removing names isn't anonymisation. Re-identification is possible from combinations of data. True anonymisation must be 'reasonably impossible' under GDPR Recital 26."},
+    {bg:'#0D3D22',tb:'#1B7A40',te:'✅',tt:'Correct — Data Guardian Mode',bi:2,dead:false,v:'You Passed!',
+     story:"Anonymised data + approved tool = tiny graduation cap for your blob. Confetti falls. The CISO — who has never emailed anyone — sends a rare 'good job'. You frame it immediately.",
+     badge:'🏅 Badge Earned: Data Guardian — Level 1',
+     lesson:"Approved tools have data processing agreements in place. Always use anonymised or synthetic data when AI tools are not contractually included in your data chain."},
+   ]},
+  {icon:'🤖',title:'The Autonomous Email Sender',level:'Level 2 / 3',topC:'#B85000',blobIdxs:[5,6,7,8,9],
+   text:"Your AI drafted 47 client emails. Looks good — mostly. One offers a 40% discount you're not authorised to give. Another is addressed to the wrong client. You're late for a meeting and there's a tempting 'auto-send all' button…",
+   opts:["Hit auto-send. The AI checked it — it's probably fine.","Skim the first 5 and auto-send the rest. Good enough.","Read every single email before sending. Yes, even if you're late."],
+   correct:2,
+   cons:[
+    {bg:'#5C2000',tb:'#CC4400',te:'💥',tt:'Catastrophic Fail — AI On The Loose',bi:5,dead:true,v:'The AI Promised 60% Discounts to Everyone',
+     story:"Three clients got each other's emails. One got an offer for a product discontinued in 2019. Finance is locked in a room undoing €180k in commitments. Your blob wears a dunce hat.",
+     badge:'💀 Achievement: Most Expensive "Probably Fine" in Company History',
+     lesson:"'The AI did it' is not a legal defence. Accountability for AI outputs stays with the human who deployed them. Consequential actions always require human review."},
+    {bg:'#4A2800',tb:'#A05800',te:'😬',tt:'Partial Fail — Almost Counts',bi:6,dead:true,v:'Wrong Client Got a Very Personal Email',
+     story:"Email 38 went to a competitor with your pricing strategy. Email 39 promised a refund to someone who never complained. The '5 is enough' logic is now a cautionary tale slide at all-hands. Your name is on it.",
+     badge:'🎖️ Achievement: Statistically, Some Were Fine',
+     lesson:"Spot-checking is not sufficient for consequential communications. Partial review creates false confidence. Review everything, or implement a structured confirmation workflow."},
+    {bg:'#0D3D22',tb:'#1B7A40',te:'✅',tt:'Correct — Human In The Loop Hero',bi:7,dead:false,v:'You Caught 3 Errors Before They Sent',
+     story:"You found the rogue discount, the wrong-client address, and a hallucinated product feature. Emails went out 15 minutes late. Nobody noticed. Your blob gets a Human-in-the-Loop Hero cape and a standing ovation.",
+     badge:'🏅 Badge Earned: Human-in-the-Loop Hero — Level 2',
+     lesson:"AI is a drafting tool, not an autonomous agent. Maintaining a human in the loop before any output reaches a client is a core principle of Responsible AI."},
+   ]},
+  {icon:'🚨',title:'The Hallucinated Compliance Report',level:'Level 3 / 3',topC:'#6B1A8B',blobIdxs:[8,9,10,11,4],
+   text:"You asked an AI to summarise the EU AI Act for the board report. It produced a clean, confident 4-page document with citations. You're about to paste it in. Then you notice one citation links to a 404 page…",
+   opts:["It's just one bad link — the rest is probably accurate. Paste it.","Ask the AI to fix the broken citation, then paste it.","Verify every claim against the actual EU AI Act text before using it."],
+   correct:2,
+   cons:[
+    {bg:'#3D0A55',tb:'#7B1AAA',te:'💥',tt:'Epic Fail — Confidently Wrong',bi:9,dead:true,v:'The Board Got Fake Compliance Advice',
+     story:"Slide 12 cited Article 47(b) — entirely fabricated. Your company built a compliance roadmap around it. The actual regulation says the opposite. Your blob is chased by auditors with clipboards and disappointed expressions.",
+     badge:'💀 Achievement: Compliance Theatre — Gold Edition',
+     lesson:"AI hallucination is most dangerous when outputs sound authoritative. Regulatory and legal content must always be verified against primary sources — never AI summaries alone."},
+    {bg:'#2D1A44',tb:'#5B3A88',te:'🤔',tt:'Still Wrong — Polished Nonsense',bi:10,dead:true,v:'The Citation Now Links to Wikipedia',
+     story:"The AI replaced the broken link with a confident Wikipedia citation about a different regulation from 2018. Beautiful. Polished. Completely wrong. Your blob is surrounded by question marks.",
+     badge:'🎖️ Achievement: Successfully Laundered a Hallucination',
+     lesson:"Asking an AI to fix its own hallucination does not verify accuracy — it generates a plausible-looking replacement that may still be wrong. Always verify externally."},
+    {bg:'#0D3D22',tb:'#1B7A40',te:'✅',tt:'Correct — Hallucination Hunter',bi:11,dead:false,v:'You Caught 4 Errors Before the Board Did',
+     story:"Two article numbers were wrong, one figure outdated by 18 months, one obligation invented entirely. The board report is accurate. Your blob wears a tiny detective hat. The CISO sends a second 'good job' email.",
+     badge:'🏅 Badge Earned: Hallucination Hunter — Level 3',
+     lesson:"AI summaries of regulatory content must be verified line-by-line against primary sources. Confident tone and working links are NOT measures of factual accuracy."},
+   ]},
+];
+
+let cur=0,score=0,trophies=[];
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>{s.classList.remove('active');s.style.display='none';});
+  const el=document.getElementById(id);
+  el.style.display='block';
+  el.classList.add('active');
+}
+
+function addBlobs(container,idxs,sz){
+  idxs.forEach((i,pos)=>{
+    const d=BLOBS[i%BLOBS.length];
+    const anims=['bob','bob2','bob','shake','bob2'];
+    const div=document.createElement('div');
+    div.innerHTML=blob(d,sz,anims[pos%anims.length],pos*0.18,false,false);
+    container.appendChild(div);
+  });
+}
+
+// Init title blobs
+(function(){
+  const row=document.getElementById('title-blobs');
+  [0,3,1,4,2,6,5,9,7,11,8,10].forEach((i,pos)=>{
+    const d=BLOBS[i%BLOBS.length];
+    const div=document.createElement('div');
+    div.innerHTML=blob(d,42,pos%2===0?'bob':'bob2',pos*0.16,false,false);
+    row.appendChild(div);
+  });
+})();
+
+function startGame(){cur=0;score=0;trophies=[];loadScenario();showScreen('screen-scenario');}
+
+function loadScenario(){
+  const s=DATA[cur];
+  document.getElementById('s-top').style.background=s.topC;
+  document.getElementById('s-icon').textContent=s.icon;
+  document.getElementById('s-title').textContent=s.title;
+  document.getElementById('s-level').textContent=s.level;
+  document.getElementById('s-text').textContent=s.text;
+  document.getElementById('opt-a').textContent=s.opts[0];
+  document.getElementById('opt-b').textContent=s.opts[1];
+  document.getElementById('opt-c').textContent=s.opts[2];
+  document.getElementById('prog').style.width=(cur/DATA.length*100)+'%';
+  // blobs
+  const stage=document.getElementById('blob-stage');
+  stage.querySelectorAll('div:not(.cloud)').forEach(e=>e.remove());
+  addBlobs(stage,s.blobIdxs,46);
+}
+
+function chooseAnswer(idx){
+  const s=DATA[cur];
+  const c=s.cons[idx];
+  const ok=idx===s.correct;
+  if(ok){score++;trophies.push('🏅');}else{trophies.push('💀');}
+
+  const cScr=document.getElementById('screen-consequence');
+  cScr.style.background=`linear-gradient(160deg,${c.bg},${c.bg}dd)`;
+  cScr.style.borderColor=c.tb;
+  document.getElementById('c-top').style.background=c.tb;
+  document.getElementById('c-te').textContent=c.te;
+  document.getElementById('c-tt').textContent=c.tt;
+
+  const stage=document.getElementById('c-stage');
+  stage.innerHTML='';
+  const def=BLOBS[c.bi%BLOBS.length];
+  // flanking blobs
+  const flank=[BLOBS[(c.bi+1)%BLOBS.length],BLOBS[(c.bi+2)%BLOBS.length]];
+  flank.forEach((fd,i)=>{
+    const div=document.createElement('div');
+    div.innerHTML=blob(fd,42,i===0?'bob':'bob2',i*0.2,false,false);
+    stage.appendChild(div);
+  });
+  // main blob — big, center
+  const mainDiv=document.createElement('div');
+  mainDiv.innerHTML=blob(def,88,null,0,c.dead,!c.dead);
+  mainDiv.style.order='-1';
+  stage.insertBefore(mainDiv,stage.firstChild);
+  // two more on right
+  const flankR=[BLOBS[(c.bi+3)%BLOBS.length],BLOBS[(c.bi+4)%BLOBS.length]];
+  flankR.forEach((fd,i)=>{
+    const div=document.createElement('div');
+    div.innerHTML=blob(fd,42,i===0?'bob2':'bob',i*0.25+0.4,false,false);
+    stage.appendChild(div);
+  });
+
+  document.getElementById('prog').style.width=((cur+1)/DATA.length*100)+'%';
+  document.getElementById('c-verdict').textContent=c.v;
+  document.getElementById('c-story').textContent=c.story;
+  document.getElementById('c-badge').textContent=c.badge;
+  document.getElementById('c-lesson').textContent=c.lesson;
+  document.getElementById('btn-next').textContent=cur===DATA.length-1?'See Results →':'Next Level →';
+  showScreen('screen-consequence');
+}
+
+function nextScenario(){cur++;if(cur>=DATA.length){showEnd();return;}loadScenario();showScreen('screen-scenario');}
+
+function showEnd(){
+  const cfgs=[
+    {t:'Back to Basics...',m:"Your blob is filing for bankruptcy and updating its LinkedIn. This is exactly why this game exists. Play again!"},
+    {t:'Getting There!',m:"One right answer — your blob is cautiously optimistic. Revisit the lessons. The AI auditors are still watching."},
+    {t:'Responsible-ish!',m:"Two out of three! Your blob wears a medium graduation cap. One more round could make you an AI Safety Champion."},
+    {t:'AI Safety Champion!',m:"Perfect score! Your blob has ascended. The CISO sent TWO 'good job' emails. You are the chosen one."},
+  ];
+  const c=cfgs[score];
+  const stage=document.getElementById('end-stage');
+  stage.innerHTML='';
+  [2,5,9,1,7,11,0,4,8].forEach((i,pos)=>{
+    const d=BLOBS[i%BLOBS.length];
+    const anim=score===3?'bob':(pos%2===0?'bob':'bob2');
+    const div=document.createElement('div');
+    div.innerHTML=blob(d,42,anim,pos*0.15,score<3&&pos===4,score===3&&pos===4);
+    stage.appendChild(div);
+  });
+  document.getElementById('end-title').textContent=c.t;
+  document.getElementById('end-score').textContent=score;
+  document.getElementById('end-den').textContent='/ '+DATA.length;
+  document.getElementById('end-trophies').textContent=trophies.join('  ');
+  document.getElementById('end-msg').textContent=c.m;
+  showScreen('screen-end');
+}
+
+function restartGame(){startGame();}
+
+// init
+document.querySelectorAll('.screen').forEach(s=>s.style.display='none');
+document.getElementById('screen-title').style.display='block';
+</script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+Training output from the original Colab run (15 epochs).
+
+Training Model...
+Epoch 1/15
+439/439 ━━━━━━━━━━━━━━━━━━━━ 458s 1s/step - accuracy: 0.4899 - loss: 2.1610 - val_accuracy: 0.6863 - val_loss: 0.8044
+Epoch 2/15
+439/439 ━━━━━━━━━━━━━━━━━━━━ 486s 1s/step - accuracy: 0.7085 - loss: 0.8023 - val_accuracy: 0.7463 - val_loss: 0.7382
+Epoch 3/15
+439/439 ━━━━━━━━━━━━━━━━━━━━ 437s 995ms/step - accuracy: 0.7736 - loss: 0.6457 - val_accuracy: 0.8097 - val_loss: 0.5729
+Epoch 4/15
+439/439 ━━━━━━━━━━━━━━━━━━━━ 440s 1s/step - accuracy: 0.8154 - loss: 0.5146 - val_accuracy: 0.7900 - val_loss: 0.6193
+Epoch 5/15
+439/439 ━━━━━━━━━━━━━━━━━━━━ 440s 1s/step - accuracy: 0.8407 - loss: 0.4478 - val_accuracy: 0.8087 - val_loss: 0.5899
+Epoch 6/15
+439/439 ━━━━━━━━━━━━━━━━━━━━ 451s 1s/step - accuracy: 0.8675 - loss: 0.3709 - val_accuracy: 0.8207 - val_loss: 0.6262
+Epoch 7/15
+439/439 ━━━━━━━━━━━━━━━━━━━━ 440s 1s/step - accuracy: 0.8882 - loss: 0.3169 - val_accuracy: 0.8117 - val_loss: 0.6937
+Epoch 8/15
+439/439 ━━━━━━━━━━━━━━━━━━━━ 439s 1s/step - accuracy: 0.9027 - loss: 0.2732 - val_accuracy: 0.7983 - val_loss: 0.7724
+Epoch 9/15
+439/439 ━━━━━━━━━━━━━━━━━━━━ 457s 1s/step - accuracy: 0.9174 - loss: 0.2417 - val_accuracy: 0.8207 - val_loss: 0.7658
+Epoch 10/15
+439/439 ━━━━━━━━━━━━━━━━━━━━ 448s 1s/step - accuracy: 0.9270 - loss: 0.2083 - val_accuracy: 0.7877 - val_loss: 0.9869
+Epoch 11/15
+439/439 ━━━━━━━━━━━━━━━━━━━━ 454s 1s/step - accuracy: 0.9312 - loss: 0.1949 - val_accuracy: 0.8170 - val_loss: 0.8302
+Epoch 12/15
+439/439 ━━━━━━━━━━━━━━━━━━━━ 443s 1s/step - accuracy: 0.9404 - loss: 0.1630 - val_accuracy: 0.8127 - val_loss: 0.9135
+Epoch 13/15
+439/439 ━━━━━━━━━━━━━━━━━━━━ 454s 1s/step - accuracy: 0.9433 - loss: 0.1522 - val_accuracy: 0.8267 - val_loss: 0.8894
+Epoch 14/15
+439/439 ━━━━━━━━━━━━━━━━━━━━ 483s 991ms/step - accuracy: 0.9488 - loss: 0.1455 - val_accuracy: 0.8013 - val_loss: 0.9257
+Epoch 15/15
+439/439 ━━━━━━━━━━━━━━━━━━━━ 461s 1s/step - accuracy: 0.9593 - loss: 0.1237 - val_accuracy: 0.8000 - val_loss: 0.9722
