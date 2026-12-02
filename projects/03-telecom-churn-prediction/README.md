@@ -18,6 +18,12 @@
 
 ## Code
 
+> **📂 Dataset needed (not included).** Upload into this project's `data/` folder:
+>
+> - `data/churn-bigml-80.csv`
+> - `data/churn-bigml-20.csv`
+
+
 [`code/churn_prediction.py`](code/churn_prediction.py): the full pipeline, from descriptive statistics and Mann-Whitney / chi² tests to SMOTE, four models (Logistic Regression, Decision Tree, Random Forest, Gradient Boosting), stratified 5-fold cross-validation, ROC curves, SHAP and a critical discussion.
 
 **How to run**
@@ -27,6 +33,6 @@ pip install pandas numpy scikit-learn imbalanced-learn shap matplotlib seaborn s
 python code/churn_prediction.py
 ```
 
-Data: the public BigML telecom churn files `churn-bigml-80.csv` and `churn-bigml-20.csv` in the working directory (on Colab the script asks you to upload them). Figures and tables are saved to `outputs/`.
+Run from the project folder. On Colab the script asks you to upload the two CSV files if they are missing. Figures and tables are saved to `outputs/`.
 
 [← Back to the portfolio deck](https://ttna82.github.io/portfoliodetranthingocanh/#churn)

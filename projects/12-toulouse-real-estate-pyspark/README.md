@@ -10,6 +10,11 @@
 
 ## Code
 
+> **📂 Dataset needed (not included).** Upload into this project's `data/` folder:
+>
+> - `data/project_data_real_estate_toulouse_and_suburbs.csv`
+
+
 [`code/toulouse_real_estate.py`](code/toulouse_real_estate.py)
 
 **How to run**
@@ -19,6 +24,6 @@ pip install pyspark seaborn matplotlib pandas
 python code/toulouse_real_estate.py
 ```
 
-Set `DATA_PATH` at the top of section 2 to the transactions CSV (columns: sale_date, city, postal_code, type_residence, type_sale, land_area, living_area, n_rooms, price). On Colab the script mounts Google Drive first.
+Run from the project folder. The CSV columns are sale_date, city, postal_code, type_residence, type_sale, land_area, living_area, n_rooms, price. On Colab you can point `DATA_PATH` (section 2) at Google Drive instead.
 
 [← Back to the portfolio deck](https://ttna82.github.io/portfoliodetranthingocanh/)

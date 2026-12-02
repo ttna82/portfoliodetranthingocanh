@@ -69,7 +69,7 @@ def detect_colab():
         return False
 
 
-def load_data(train_file='churn-bigml-80.csv', test_file='churn-bigml-20.csv'):
+def load_data(train_file='data/churn-bigml-80.csv', test_file='data/churn-bigml-20.csv'):
     """Load train/test CSVs and normalise the Churn column to integer 0/1.
 
     Args:
@@ -84,7 +84,10 @@ def load_data(train_file='churn-bigml-80.csv', test_file='churn-bigml-20.csv'):
         for f in [train_file, test_file]:
             if not os.path.exists(f):
                 print(f'File "{f}" not found — please upload:')
-                files.upload()
+                os.makedirs(os.path.dirname(f) or '.', exist_ok=True)
+                for name, content in files.upload().items():
+                    with open(os.path.join(os.path.dirname(f) or '.', name), 'wb') as out:
+                        out.write(content)
 
     df_train = pd.read_csv(train_file)
     df_test  = pd.read_csv(test_file)

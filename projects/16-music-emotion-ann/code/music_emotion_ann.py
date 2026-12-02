@@ -26,7 +26,7 @@ from sklearn.preprocessing import LabelEncoder #LabelEncoder converts categorica
 
 # --- 1. IMPORT DATASET ---
 # Load the music dataset
-data_path = 'Acoustic Features.csv'
+data_path = 'data/Acoustic Features.csv'
 df = pd.read_csv(data_path)
 
 # Separate Features (X) and Target (y)

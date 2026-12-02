@@ -18,6 +18,11 @@
 
 ## Code
 
+> **📂 Dataset needed (not included).** Upload into this project's `data/` folder:
+>
+> - `data/CancerPrediction_DTEnsemble.csv`
+
+
 Three scripts on the same breast-cancer dataset (`CancerPrediction_DTEnsemble.csv`, the Wisconsin diagnostic data with 30 cell measurements):
 
 - [`code/decision_tree.py`](code/decision_tree.py): full vs regularised tree, sweeps of 5 hyperparameters, grid search heatmap, decision boundary and 5-fold cross-validation.
@@ -31,6 +36,6 @@ pip install pandas numpy scikit-learn matplotlib seaborn
 python code/decision_tree.py   # likewise bagging.py, boosting.py
 ```
 
-Put `CancerPrediction_DTEnsemble.csv` in the working directory. The last step of `boosting.py` asks for input in the terminal.
+Run from the project folder. The last step of `boosting.py` asks for input in the terminal.
 
 [← Back to the portfolio deck](https://ttna82.github.io/portfoliodetranthingocanh/#cancer)

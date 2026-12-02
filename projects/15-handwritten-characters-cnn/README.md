@@ -10,6 +10,9 @@
 
 ## Code
 
+> **✅ No upload needed.** The script downloads its dataset from Kaggle with `kagglehub`.
+
+
 [`code/handwritten_characters_cnn.py`](code/handwritten_characters_cnn.py)
 
 **How to run**

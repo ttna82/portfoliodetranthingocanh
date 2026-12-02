@@ -15,6 +15,9 @@
 
 ## Code
 
+> **✅ No upload needed.** The script downloads its dataset from Kaggle with `kagglehub`.
+
+
 [`code/scene_classification_cnn.py`](code/scene_classification_cnn.py)
 
 **How to run**

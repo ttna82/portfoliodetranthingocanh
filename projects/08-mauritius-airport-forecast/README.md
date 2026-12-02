@@ -17,6 +17,11 @@
 
 ## Code
 
+> **📂 Dataset needed (not included).** Upload into this project's `data/` folder:
+>
+> - `data/Mauritius-Island-2008-2017.xlsx`
+
+
 [`code/mauritius_sarima.R`](code/mauritius_sarima.R): Box-Jenkins workflow in R. Log transform, first and seasonal differencing, ACF/PACF identification, four candidate SARIMA models compared by AIC/BIC, t-tests on coefficients, residual checks (Ljung-Box, Shapiro-Wilk, Jarque-Bera, McLeod-Li), 80/20 out-of-sample validation (RMSE, MAE, MAPE) and a 3-month forecast.
 
 The script is the exploration stage: its candidates all use (0,1,0) for the seasonal part. The model retained in the final report is SARIMA(1,0,0)(0,1,1)[12].
@@ -24,7 +29,7 @@ The script is the exploration stage: its candidates all use (0,1,0) for the seas
 **How to run**
 
 ```r
-# put Mauritius-Island-2008-2017.xlsx in the working directory
+# run from the project folder, with the data file in data/
 source("code/mauritius_sarima.R")   # installs readxl, forecast, TSA, zoo, tseries if missing
 ```
 

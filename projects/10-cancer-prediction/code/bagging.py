@@ -15,7 +15,7 @@ from sklearn.metrics import roc_auc_score, accuracy_score
 from sklearn.preprocessing import StandardScaler
 
 # 1. Load and Preprocess the Dataset
-dataset = pd.read_csv("CancerPrediction_DTEnsemble.csv")
+dataset = pd.read_csv("data/CancerPrediction_DTEnsemble.csv")
 
 # Data Cleaning
 dataset = dataset.drop(["id", "Unnamed: 32"], axis=1, errors='ignore')

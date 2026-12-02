@@ -10,6 +10,11 @@
 
 ## Code
 
+> **📂 Dataset needed (not included).** Upload into this project's `data/` folder:
+>
+> - `data/Acoustic Features.csv`
+
+
 [`code/music_emotion_ann.py`](code/music_emotion_ann.py)
 
 **How to run**
@@ -19,6 +24,6 @@ pip install tensorflow scikit-learn pandas matplotlib seaborn
 python code/music_emotion_ann.py
 ```
 
-Put `Acoustic Features.csv` (first column `Class`, then 50 features) in the working directory.
+Run from the project folder. The CSV has the emotion label in its first column `Class`, then 50 acoustic features.
 
 [← Back to the portfolio deck](https://ttna82.github.io/portfoliodetranthingocanh/)

@@ -1,7 +1,7 @@
 # Mauritius Island airport traffic: SARIMA forecasting
 # Author: TRAN Thi Ngoc Anh (Group 4, Econometrics & Statistical Modelling)
 # Language: R (originally run in a Google Colab R notebook)
-# Data: Mauritius-Island-2008-2017.xlsx in the working directory
+# Data: data/Mauritius-Island-2008-2017.xlsx (run from the project folder)
 
 # SETUP: Install and Load Required Packages
 required_packages <- c("readxl", "forecast", "TSA", "zoo", "tseries")
@@ -22,7 +22,7 @@ library(tseries)    # Unit root tests, Jarque-Bera test
 # Import Data
 #----------------
 
-Mauritius <- read_excel('Mauritius-Island-2008-2017.xlsx')
+Mauritius <- read_excel('data/Mauritius-Island-2008-2017.xlsx')
 if (interactive()) View(Mauritius)
 head(Mauritius, 15)
 str(Mauritius)

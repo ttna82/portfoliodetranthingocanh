@@ -46,7 +46,9 @@ Update  to point to your real estate CSV file on Google Drive.
 """
 
 # ---- UPDATE THIS PATH ----
-DATA_PATH = "/content/drive/MyDrive/pySpark group project/project_data_real_estate_toulouse_and_suburbs.csv"
+DATA_PATH = "data/project_data_real_estate_toulouse_and_suburbs.csv"
+# On Colab with Google Drive, use instead:
+# DATA_PATH = "/content/drive/MyDrive/pySpark group project/project_data_real_estate_toulouse_and_suburbs.csv"
 # Column separator – update if needed (;  or  ,)
 SEP = ";"
 # --------------------------

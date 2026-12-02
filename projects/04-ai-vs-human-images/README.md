@@ -18,6 +18,12 @@
 
 ## Code
 
+> **📂 Dataset needed (not included).** Upload to Google Drive, in `MyDrive/Ai and Big Data Project/`:
+>
+> - `group4.zip` (the 40,000 images)
+> - `labels_group4(in).csv`
+
+
 [`code/model_size_comparison.py`](code/model_size_comparison.py): the experiment that asks how much data each model needs. It builds stratified samples of 10%, 20%, 50% and 70% of the 40,000 images straight from the zip, extracts handcrafted features (colour, LBP, GLCM, FFT, edges) for XGBoost, LightGBM and CatBoost, fine-tunes a small Vision Transformer and a noise-residual CNN, and charts accuracy, AUC and training time against dataset size.
 
 **How to run.** Written for Google Colab with the dataset on Google Drive (`group4.zip` and the labels CSV in `MyDrive/Ai and Big Data Project`). The file is a sequence of notebook cells marked `# %%`; run them in order. Needs `xgboost lightgbm catboost opencv-python scikit-image tensorflow torch transformers`.

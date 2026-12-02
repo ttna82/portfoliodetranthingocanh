@@ -10,12 +10,17 @@
 
 ## Code
 
+> **📂 Dataset needed (not included).** Upload into this project's `data/` folder:
+>
+> - `data/Data good.xlsx`
+
+
 [`code/careermatch.R`](code/careermatch.R)
 
 **How to run**
 
 ```r
-# put the scraped offers file "Data good.xlsx" in the working directory
+# run from the project folder, with the data file in data/
 source("code/careermatch.R")   # installs missing packages automatically
 ```
 

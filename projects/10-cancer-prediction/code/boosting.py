@@ -15,7 +15,7 @@ from sklearn.metrics import accuracy_score
 
 # --- 1. Load and Preprocess Data ---
 # Load the cancer dataset
-dataset = pd.read_csv("CancerPrediction_DTEnsemble.csv")
+dataset = pd.read_csv("data/CancerPrediction_DTEnsemble.csv")
 
 # Clean unnecessary columns
 dataset = dataset.drop(["id", "Unnamed: 32"], axis=1, errors='ignore')

@@ -1,7 +1,7 @@
 # CareerMatch: job-offer analytics and recommendation engine
 # Author: TRAN Thi Ngoc Anh (Web Analytics group project)
 # Language: R (originally run in a Google Colab R notebook)
-# Data: 'Data good.xlsx' (scraped job offers) in the working directory
+# Data: data/Data good.xlsx (scraped job offers; run from the project folder)
 
 ###############################################################################
 # Project: CareerMatch – Analytics & Recommendation Engine
@@ -30,7 +30,7 @@ library(stringr)
 # ==============================================================================
 # 2. LOAD & PREPARE DATA
 # ==============================================================================
-raw_data <- read_excel("Data good.xlsx")
+raw_data <- read_excel("data/Data good.xlsx")
 
 # Clean, Rename, and REMOVE DUPLICATES
 jobs_data <- raw_data %>%

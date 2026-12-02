@@ -13,7 +13,7 @@ from sklearn.tree import DecisionTreeClassifier, plot_tree
 from sklearn.metrics import accuracy_score
 
 # Load the dataset
-dataset = pd.read_csv("CancerPrediction_DTEnsemble.csv")
+dataset = pd.read_csv("data/CancerPrediction_DTEnsemble.csv")
 dataset = dataset.drop(["id", "Unnamed: 32"], axis=1)
 dataset['diagnosis'] = dataset['diagnosis'].map({'M': 1, 'B': 0})
 
