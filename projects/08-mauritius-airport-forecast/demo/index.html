@@ -10,7 +10,13 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Be+Vietnam+Pro:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap">
 <link rel="stylesheet" href="../../../assets/demo.css">
 <style>
-  :root { --tint: var(--mint); --tint-d: var(--mint-d); --actual: var(--ink); --fc: var(--mint-d); --bt: var(--peach-d); }
+  :root { --tint: var(--mint); --tint-d: var(--mint-d); --actual: var(--ink); --fc: var(--mint-d); --bt: var(--peach-d); --imp: var(--lav-d); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 6px; }
+  th, td { text-align: right; padding: 8px 10px; border-top: 1px solid var(--line); }
+  th:first-child, td:first-child { text-align: left; }
+  thead th { border-top: 0; font: 600 12px var(--f-mono); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  td.win { color: var(--good); font-weight: 600; }
+  .tablewrap { overflow-x: auto; }
   .controls { display: flex; flex-wrap: wrap; gap: 14px 26px; align-items: center; margin-bottom: 10px; font-size: 14.5px; }
   .controls label { font-weight: 500; }
   .controls input[type=range] { width: 180px; accent-color: var(--tint-d); vertical-align: middle; }
@@ -34,40 +40,51 @@
     <a class="back" href="../../../#ts">← Back to the portfolio</a>
     <a class="back" href="../">Project folder →</a>
   </div>
-  <p class="eyebrow">Try the model · SARIMA(1,0,0)(0,1,1)[12]</p>
+  <p class="eyebrow">Try the model · SARIMA forecast</p>
   <h1>✈️ How many passengers next month?</h1>
-  <p class="lede">Monthly passenger traffic at Mauritius airport, January 2008 to March 2017, with the forecast from the SARIMA model selected in the project. Pick how far ahead to look, widen the uncertainty band, or check how the model would have done on data it never saw.</p>
+  <p class="lede">Monthly passenger traffic at Mauritius airport, January 2008 to March 2017, with forecasts from the SARIMA(1,0,0)(0,1,1)[12] model selected in the project and an improved version of it. Pick how far ahead to look, widen the uncertainty band, compare the two models, or check how each would have done on data it never saw.</p>
 
   <section class="card" aria-labelledby="c-h">
     <h2 id="c-h" style="position:absolute;left:-9999px">Traffic chart</h2>
     <div class="controls">
       <span><label for="h">Forecast horizon</label> <input type="range" id="h" min="1" max="24" value="12"> <b id="hv" class="mono">12</b> months</span>
+      <span>Model <span class="toggle" id="model"><button data-v="orig" aria-pressed="false">Project model</button><button data-v="imp" aria-pressed="false">Improved</button><button data-v="both" aria-pressed="true">Compare</button></span></span>
       <span>Band <span class="toggle" id="band"><button data-v="80" aria-pressed="true">80%</button><button data-v="95" aria-pressed="false">95%</button></span></span>
       <span>Backtest <span class="toggle" id="bt"><button data-v="0" aria-pressed="true">Off</button><button data-v="1" aria-pressed="false">On</button></span></span>
     </div>
     <div class="chart" id="chart"><p class="loading">Loading…</p></div>
     <div class="legend">
       <span><i style="background:var(--actual)"></i>Actual traffic</span>
-      <span><i style="background:var(--fc)"></i>Forecast</span>
-      <span id="btleg" hidden><i style="background:var(--bt)"></i>Backtest: model fitted on 2008 – Apr 2015 only</span>
+      <span id="lg-orig"><i style="background:var(--fc)"></i>Project model: SARIMA(1,0,0)(0,1,1)[12]</span>
+      <span id="lg-imp"><i style="background:var(--imp)"></i>Improved: same model + trend + Feb 2017 outlier dummy</span>
+      <span id="btleg" hidden><i style="background:var(--bt)"></i>Backtest (dashed): fitted on 2008 – Apr 2015 only</span>
     </div>
     <div class="kpis" aria-live="polite">
       <div class="kpi"><b id="k1">–</b><span id="k1l">Next month</span></div>
       <div class="kpi"><b id="k2">–</b><span id="k2l">Forecast total</span></div>
-      <div class="kpi"><b id="k3">–</b><span>Backtest error (MAPE, May 2015 – Mar 2017)</span></div>
+      <div class="kpi"><b id="k3">–</b><span id="k3l">Backtest error (MAPE, May 2015 – Mar 2017)</span></div>
     </div>
   </section>
 
-  <p class="note"><strong>Reading the model honestly.</strong> The model is fitted on log traffic and re-estimated here in Python (statsmodels) from the project data; the forecasts are computed once and shown as they come out. Its seasonal MA term is close to zero, so each forecast month mostly repeats the same month of the last year. That is why February 2018 inherits the unusual drop of February 2017, the outlier the project flagged, and why the backtest under-forecasts the steady growth of 2015–2016. The project's own next steps, adding a dummy variable for the outlier and a trend term, would address both.</p>
+  <section class="card" style="margin-top:20px" aria-labelledby="cmp-h">
+    <h2 id="cmp-h">Project model vs improved model</h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Measure</th><th>Project model</th><th>Improved</th></tr></thead>
+      <tbody id="cmp"></tbody>
+    </table></div>
+    <p class="small">Lower is better for AIC and MAPE. The backtest fits each model on January 2008 to April 2015 only, then forecasts May 2015 to March 2017.</p>
+  </section>
+
+  <p class="note"><strong>Reading the models honestly.</strong> Both models are fitted on log traffic in Python (statsmodels) from the project data, and the forecasts are computed once and shown as they come out. The project model's seasonal MA term is close to zero, so each forecast month mostly repeats the same month of the last year: February 2018 inherits the unusual drop of February 2017, and the backtest misses the steady growth. The improved version follows the project's own next steps: a linear trend term and a dummy variable that marks February 2017 as a one-off event. It keeps the same SARIMA orders. It still under-forecasts the fast growth of 2016, so treat its numbers as a better baseline, not a final answer.</p>
 </div>
 
 <script>
-let D, H = 12, BAND = 80, BT = false;
+let D, H = 12, BAND = 80, BT = false, MODEL = "both";
 const nf = new Intl.NumberFormat("en");
 const short = v => (v / 1000).toFixed(0) + "k";
 const monthName = s => new Date(s + "-01T00:00:00").toLocaleDateString("en", { month: "short", year: "numeric" });
 
-fetch("forecast.json").then(r => r.json()).then(d => { D = d; draw(); }).catch(() => {
+fetch("forecast.json").then(r => r.json()).then(d => { D = d; table(); draw(); }).catch(() => {
   document.getElementById("chart").innerHTML = '<p class="loading">The data could not load. Open this page from the published site rather than as a local file.</p>';
 });
 document.getElementById("h").addEventListener("input", e => { H = +e.target.value; document.getElementById("hv").textContent = H; draw(); });
@@ -79,57 +96,78 @@ function wireToggle(id, cb) {
 }
 wireToggle("band", v => BAND = +v);
 wireToggle("bt", v => BT = v === "1");
+wireToggle("model", v => MODEL = v);
 window.addEventListener("resize", () => D && draw());
+
+function table() {
+  const o = D, im = D.improved, fi = D.forecast.dates.indexOf("2018-02");
+  const rows = [
+    ["AIC (in-sample fit)", o.aic, im.aic, true, v => v.toFixed(1)],
+    ["Backtest MAPE, all months", o.backtest.mape, im.backtest.mape, true, v => v + "%"],
+    ["Backtest MAPE, without Feb 2017", o.backtest.mape_ex, im.backtest.mape_ex, true, v => v + "%"],
+    ["Forecast for Feb 2018", o.forecast.mean[fi], im.forecast.mean[fi], null, v => nf.format(v)],
+    ["Next 12 months, total", o.forecast.mean.slice(0, 12).reduce((a, b) => a + b, 0), im.forecast.mean.slice(0, 12).reduce((a, b) => a + b, 0), null, v => (v / 1e6).toFixed(2) + "M"]
+  ];
+  document.getElementById("cmp").innerHTML = rows.map(([k, a, b, low, f]) =>
+    `<tr><td>${k}</td><td class="${low !== null && a < b ? "win" : ""}">${f(a)}</td><td class="${low !== null && b < a ? "win" : ""}">${f(b)}</td></tr>`).join("");
+}
 
 function draw() {
   const box = document.getElementById("chart");
   const W = Math.max(320, box.clientWidth), Ht = Math.round(Math.min(420, Math.max(260, W * .45)));
   const m = { l: 46, r: 14, t: 12, b: 28 };
-  const n = D.actual.length, F = D.forecast, total = n + H;
-  const lo = BAND === 80 ? F.lo80 : F.lo95, hi = BAND === 80 ? F.hi80 : F.hi95;
-  const ymax = Math.max(...D.actual, ...hi.slice(0, H)) * 1.05, ymin = 0;
+  const n = D.actual.length, total = n + H;
+  const models = MODEL === "both" ? ["orig", "imp"] : [MODEL];
+  const src = k => k === "orig" ? { f: D.forecast, b: D.backtest, c: "var(--fc)", band: "var(--mint)" } : { f: D.improved.forecast, b: D.improved.backtest, c: "var(--imp)", band: "var(--lav)" };
+  const main = src(models[models.length - 1]);
+  const lo = BAND === 80 ? main.f.lo80 : main.f.lo95, hi = BAND === 80 ? main.f.hi80 : main.f.hi95;
+  const allHi = models.flatMap(k => (BAND === 80 ? src(k).f.hi80 : src(k).f.hi95).slice(0, H));
+  const ymax = Math.max(...D.actual, ...allHi) * 1.05, ymin = 0;
   const X = i => m.l + (i / (total - 1)) * (W - m.l - m.r);
   const Y = v => m.t + (1 - (v - ymin) / (ymax - ymin)) * (Ht - m.t - m.b);
   const line = (arr, off) => arr.map((v, i) => (i ? "L" : "M") + X(i + off).toFixed(1) + "," + Y(v).toFixed(1)).join("");
+  const area = (h, l, off) => "M" + h.map((v, i) => X(off + i) + "," + Y(v)).join("L") + "L" + l.map((v, i) => [X(off + i), Y(v)]).reverse().map(p => p.join(",")).join("L") + "Z";
   let g = "";
   for (let k = 0; k <= 4; k++) { const v = ymax * k / 4; g += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${m.l - 6}" y="${Y(v) + 4}" text-anchor="end">${short(v)}</text>`; }
-  const allDates = D.dates.concat(F.dates.slice(0, H));
+  const allDates = D.dates.concat(D.forecast.dates.slice(0, H));
   allDates.forEach((d, i) => { if (d.endsWith("-01") && (+d.slice(0, 4)) % (W < 600 ? 2 : 1) === 0) g += `<text x="${X(i)}" y="${Ht - 8}" text-anchor="middle">${d.slice(0, 4)}</text>`; });
-  const bandPath = "M" + X(n - 1) + "," + Y(D.actual[n - 1]) + hi.slice(0, H).map((v, i) => "L" + X(n + i) + "," + Y(v)).join("") +
-    lo.slice(0, H).map((v, i) => [X(n + i), Y(v)]).reverse().map(([a, b]) => "L" + a + "," + b).join("") + "Z";
-  let bt = "";
-  if (BT) {
-    const s = D.backtest.start, B = D.backtest;
-    const bb = "M" + B.hi80.map((v, i) => X(s + i) + "," + Y(v)).join("L") + "L" + B.lo80.map((v, i) => [X(s + i), Y(v)]).reverse().map(p => p.join(",")).join("L") + "Z";
-    bt = `<path d="${bb}" fill="var(--peach)" opacity=".7"/><path d="${line(B.mean, s)}" fill="none" stroke="var(--bt)" stroke-width="2" stroke-dasharray="5 4"/>`;
-  }
+  const last = [D.actual[n - 1]];
+  let layers = `<path d="${area(last.concat(hi.slice(0, H)), last.concat(lo.slice(0, H)), n - 1)}" fill="${main.band}" opacity=".8"/>`;
+  if (BT) models.forEach(k => { const s = src(k); if (models.length === 1) layers += `<path d="${area(s.b.hi80, s.b.lo80, D.backtest.start)}" fill="var(--peach)" opacity=".6"/>`; layers += `<path d="${line(s.b.mean, D.backtest.start)}" fill="none" stroke="${s.c}" stroke-width="2" stroke-dasharray="5 4"/>`; });
+  let fcLines = models.map(k => `<path d="${line(last.concat(src(k).f.mean.slice(0, H)), n - 1)}" fill="none" stroke="${src(k).c}" stroke-width="2.4" stroke-linejoin="round"/>`).join("");
   box.innerHTML = `<svg viewBox="0 0 ${W} ${Ht}" role="img" aria-label="Monthly passengers 2008 to 2017 with a ${H}-month forecast">
-    <g class="axis">${g}</g>${bt}
-    <path d="${bandPath}" fill="var(--mint)" opacity=".85"/>
+    <g class="axis">${g}</g>${layers}
     <path d="${line(D.actual, 0)}" fill="none" stroke="var(--actual)" stroke-width="1.8" stroke-linejoin="round"/>
-    <path d="M${X(n - 1)},${Y(D.actual[n - 1])}${F.mean.slice(0, H).map((v, i) => "L" + X(n + i) + "," + Y(v)).join("")}" fill="none" stroke="var(--fc)" stroke-width="2.4" stroke-linejoin="round"/>
+    ${fcLines}
     <line id="cross" y1="${m.t}" y2="${Ht - m.b}" stroke="var(--muted)" stroke-dasharray="3 3" opacity="0"/>
     <rect x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${Ht - m.t - m.b}" fill="transparent" id="hit"/>
   </svg><div class="tip" id="tip" hidden></div>`;
   document.getElementById("btleg").hidden = !BT;
+  document.getElementById("lg-orig").hidden = !models.includes("orig");
+  document.getElementById("lg-imp").hidden = !models.includes("imp");
   const hit = document.getElementById("hit"), tip = document.getElementById("tip"), cross = document.getElementById("cross");
-  const show = ev => {
+  const name = k => k === "orig" ? "project" : "improved";
+  hit.addEventListener("pointermove", ev => {
     const r = hit.getBoundingClientRect(), px = (ev.clientX - r.left) / r.width * (W - m.l - m.r) + m.l;
     const i = Math.max(0, Math.min(total - 1, Math.round((px - m.l) / (W - m.l - m.r) * (total - 1))));
-    const isF = i >= n, v = isF ? F.mean[i - n] : D.actual[i];
-    let txt = `<b>${monthName(allDates[i])}</b> · ${nf.format(v)}${isF ? ` <span class="small">(${BAND}%: ${short(lo[i - n])}–${short(hi[i - n])})</span>` : ""}`;
-    if (!isF && BT && i >= D.backtest.start) txt += `<br><span class="small">backtest ${nf.format(D.backtest.mean[i - D.backtest.start])}</span>`;
+    const isF = i >= n; let v, txt = `<b>${monthName(allDates[i])}</b>`;
+    if (isF) { v = main.f.mean[i - n]; txt += models.map(k => `<br>${name(k)}: ${nf.format(src(k).f.mean[i - n])}`).join(""); }
+    else {
+      v = D.actual[i]; txt += ` · ${nf.format(v)}`;
+      if (BT && i >= D.backtest.start) txt += models.map(k => `<br><span class="small">${name(k)} backtest ${nf.format(src(k).b.mean[i - D.backtest.start])}</span>`).join("");
+    }
     tip.innerHTML = txt; tip.hidden = false;
-    tip.style.left = (X(i) / W * 100) + "%"; tip.style.top = (Y(v) / Ht * 100) + "%";
+    tip.style.left = Math.min(85, Math.max(15, X(i) / W * 100)) + "%"; tip.style.top = (Y(v) / Ht * 100) + "%";
     cross.setAttribute("x1", X(i)); cross.setAttribute("x2", X(i)); cross.setAttribute("opacity", 1);
-  };
-  hit.addEventListener("pointermove", show);
+  });
   hit.addEventListener("pointerleave", () => { tip.hidden = true; cross.setAttribute("opacity", 0); });
-  document.getElementById("k1").textContent = nf.format(F.mean[0]);
-  document.getElementById("k1l").textContent = monthName(F.dates[0]) + " forecast";
-  document.getElementById("k2").textContent = (F.mean.slice(0, H).reduce((a, b) => a + b, 0) / 1e6).toFixed(2) + "M";
-  document.getElementById("k2l").textContent = `Passengers over the next ${H} month${H > 1 ? "s" : ""}`;
-  document.getElementById("k3").textContent = D.backtest.mape + "%";
+  const lbl = models.length > 1 ? " (improved)" : "";
+  document.getElementById("k1").textContent = nf.format(main.f.mean[0]);
+  document.getElementById("k1l").textContent = monthName(D.forecast.dates[0]) + " forecast" + lbl;
+  document.getElementById("k2").textContent = (main.f.mean.slice(0, H).reduce((a, b) => a + b, 0) / 1e6).toFixed(2) + "M";
+  document.getElementById("k2l").textContent = `Passengers over the next ${H} month${H > 1 ? "s" : ""}${lbl}`;
+  document.getElementById("k3").textContent = main.b.mape + "%";
+  document.getElementById("k3l").textContent = "Backtest error (MAPE, May 2015 – Mar 2017)" + lbl;
 }
 </script>
 </body>
