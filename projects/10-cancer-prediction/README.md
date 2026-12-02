@@ -16,6 +16,8 @@
 
 **Original project:** [TRAN Thi Ngoc Anh_Cancer_Prediction.ipynb](<./TRAN Thi Ngoc Anh_Cancer_Prediction.ipynb>)
 
+**▶ Try the model:** [live demo](https://ttna82.github.io/portfoliodetranthingocanh/projects/10-cancer-prediction/demo/), running in your browser. The exported model and the page are in [`demo/`](demo/).
+
 ## Code
 
 > **✅ Dataset included** in this project's `data/` folder:

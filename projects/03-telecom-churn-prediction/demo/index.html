@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Churn Risk Simulator</title>
+<meta name="description" content="Try Anh Tran's Random Forest churn model: describe a telecom customer and see their churn risk.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Be+Vietnam+Pro:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="../../../assets/demo.css">
+<style>
+  :root { --tint: var(--sky); --tint-d: var(--sky-d); }
+  .plans { display: flex; flex-wrap: wrap; gap: 14px 24px; padding: 4px 0 12px; }
+  .plans > div { display: flex; align-items: center; gap: 10px; font-size: 14.5px; font-weight: 500; }
+  .votes { display: grid; grid-template-columns: repeat(30, 1fr); gap: 2px; margin: 12px 0 4px; }
+  .votes span { aspect-ratio: 1; border-radius: 2px; background: var(--mint); }
+  .votes span.c { background: var(--bad); opacity: .8; }
+  .delta { margin-left: auto; font: 600 13px var(--f-mono); color: var(--good); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="../../../#churn">← Back to the portfolio</a>
+    <a class="back" href="../">Project folder →</a>
+  </div>
+  <p class="eyebrow">Try the model · Random Forest</p>
+  <h1>📞 Will this customer leave?</h1>
+  <p class="lede">Describe a telecom customer and the Random Forest from the project (300 trees, trained with SMOTE) estimates the risk that they churn. It flags a churner above the F1-optimal threshold chosen in the project.</p>
+
+  <div class="grid">
+    <section class="card" aria-labelledby="in-h">
+      <h2 id="in-h">Customer profile</h2>
+      <div class="presets" role="group" aria-label="Example customers">
+        <button class="chip" data-preset="typical" aria-pressed="true">Typical customer</button>
+        <button class="chip" data-preset="frustrated" aria-pressed="false">Frustrated heavy user</button>
+        <button class="chip" data-preset="intl" aria-pressed="false">International caller</button>
+      </div>
+      <div class="plans">
+        <div>International plan <span class="toggle" data-f="International plan"><button aria-pressed="false" data-v="0">No</button><button aria-pressed="false" data-v="1">Yes</button></span></div>
+        <div>Voice mail plan <span class="toggle" data-f="Voice mail plan"><button aria-pressed="false" data-v="0">No</button><button aria-pressed="false" data-v="1">Yes</button></span></div>
+      </div>
+      <div id="fields"><p class="loading">Loading the model (1.6 MB)…</p></div>
+    </section>
+
+    <section class="card sticky" aria-live="polite" aria-labelledby="out-h">
+      <h2 id="out-h">Churn risk</h2>
+      <span id="verdict" class="verdict good">…</span>
+      <div class="big" id="prob">–</div>
+      <div class="meter" aria-hidden="true"><b id="thr"></b><i id="pin" style="left:0"></i></div>
+      <div class="scale"><span>0%</span><span id="thrlabel"></span><span>100%</span></div>
+      <h2 style="margin-top:20px">How the 300 trees voted</h2>
+      <div class="votes" id="votes" aria-hidden="true"></div>
+      <div class="small" id="votetext"></div>
+      <h2 style="margin-top:20px">What would lower the risk most</h2>
+      <ul class="list" id="levers"></ul>
+      <div class="small">Each line resets one input to a typical customer's value and re-scores.</div>
+    </section>
+  </div>
+
+  <p class="note"><strong>How this runs.</strong> The model was retrained from the project code on the public BigML telecom churn data (2,666 training customers) and exported tree by tree to JSON, so your browser runs the real forest. It scores AUC 0.917 on the 667 test customers, and its answers match the Python model to within half a percentage point.</p>
+</div>
+
+<script>
+const LABEL = {
+  "Account length": ["Months as a customer", 1],
+  "Number vmail messages": ["Voice mail messages", 1],
+  "Total day minutes": ["Daytime minutes / month", .1],
+  "Total day calls": ["Daytime calls / month", 1],
+  "Total eve minutes": ["Evening minutes / month", .1],
+  "Total eve calls": ["Evening calls / month", 1],
+  "Total night minutes": ["Night minutes / month", .1],
+  "Total night calls": ["Night calls / month", 1],
+  "Total intl minutes": ["International minutes / month", .1],
+  "Total intl calls": ["International calls / month", 1],
+  "Customer service calls": ["Calls to customer service", 1]
+};
+const ORDER = ["Customer service calls", "Total day minutes", "Total intl minutes", "Total intl calls", "Total eve minutes", "Total night minutes", "Account length", "Number vmail messages", "Total day calls", "Total eve calls", "Total night calls"];
+let M, x, base;
+const idx = f => M.features.indexOf(f);
+
+function score(v) {
+  let s = 0, churnVotes = 0;
+  for (const [f, th, l, r, p] of M.trees) {
+    let n = 0;
+    while (l[n] !== -1) n = v[f[n]] <= th[n] ? l[n] : r[n];
+    s += p[n]; if (p[n] > .5) churnVotes++;
+  }
+  return [s / M.trees.length, churnVotes];
+}
+
+fetch("model.json").then(r => r.json()).then(m => {
+  M = m;
+  base = m.features.map(f => m.stats[f].median);
+  const box = document.getElementById("fields"); box.innerHTML = "";
+  ORDER.forEach(f => {
+    const i = idx(f), s = m.stats[f], [label, step] = LABEL[f];
+    box.insertAdjacentHTML("beforeend",
+      `<div class="field"><label for="f${i}">${label}</label><output id="o${i}"></output>
+       <input type="range" id="f${i}" min="${s.min}" max="${s.max}" step="${step}"></div>`);
+    document.getElementById("f" + i).addEventListener("input", e => { x[i] = +e.target.value; clearPreset(); run(); });
+  });
+  document.querySelectorAll(".toggle").forEach(t => t.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+    x[idx(t.dataset.f)] = +b.dataset.v; clearPreset(); run();
+  })));
+  const thr = document.getElementById("thr"); thr.style.left = (m.threshold * 100) + "%";
+  document.getElementById("thrlabel").textContent = "threshold " + Math.round(m.threshold * 100) + "%";
+  document.getElementById("votes").innerHTML = "<span></span>".repeat(m.trees.length);
+  setPreset("typical");
+}).catch(() => { document.getElementById("fields").innerHTML = '<p class="loading">The model could not load. Open this page from the published site rather than as a local file.</p>'; });
+
+function setPreset(kind) {
+  x = base.slice();
+  const set = (f, v) => { x[idx(f)] = v; };
+  if (kind === "frustrated") { set("Total day minutes", 290); set("Customer service calls", 5); set("Total eve minutes", 260); }
+  if (kind === "intl") { set("International plan", 1); set("Total intl minutes", 14); set("Total intl calls", 2); }
+  document.querySelectorAll("[data-preset]").forEach(b => b.setAttribute("aria-pressed", b.dataset.preset === kind));
+  run();
+}
+function clearPreset() { document.querySelectorAll("[data-preset]").forEach(b => b.setAttribute("aria-pressed", "false")); }
+document.querySelectorAll("[data-preset]").forEach(b => b.addEventListener("click", () => setPreset(b.dataset.preset)));
+
+function run() {
+  ORDER.forEach(f => { const i = idx(f); document.getElementById("f" + i).value = x[i]; document.getElementById("o" + i).textContent = (+x[i]).toFixed(LABEL[f][1] < 1 ? 1 : 0); });
+  document.querySelectorAll(".toggle").forEach(t => t.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.v === x[idx(t.dataset.f)])));
+  const [p, votes] = score(x), churn = p >= M.threshold;
+  const v = document.getElementById("verdict");
+  v.textContent = churn ? "Likely to churn" : "Likely to stay"; v.className = "verdict " + (churn ? "bad" : "good");
+  document.getElementById("prob").textContent = Math.round(p * 100) + "%";
+  document.getElementById("pin").style.left = (p * 100) + "%";
+  document.querySelectorAll("#votes span").forEach((s, k) => s.classList.toggle("c", k < votes));
+  document.getElementById("votetext").textContent = `${votes} of ${M.trees.length} trees lean towards churn.`;
+  const levers = [];
+  M.features.forEach((f, i) => {
+    if (x[i] === base[i]) return;
+    const y = x.slice(); y[i] = base[i];
+    const d = score(y)[0] - p;
+    if (d < -0.005) levers.push([d, f, base[i]]);
+  });
+  levers.sort((a, b) => a[0] - b[0]);
+  const name = f => (LABEL[f] || [f])[0];
+  document.getElementById("levers").innerHTML = levers.length
+    ? levers.slice(0, 3).map(([d, f, b]) => `<li><span>${name(f)} → ${f.includes("plan") ? (b ? "yes" : "no") : Math.round(b)}</span><span class="delta">${Math.round(d * 100)} pts</span></li>`).join("")
+    : '<li><span class="small">Nothing to change: this profile already matches a typical customer.</span></li>';
+}
+</script>
+</body>
+</html>

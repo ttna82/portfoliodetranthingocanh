@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tumour Classifier Demo</title>
+<meta name="description" content="Try Anh Tran's decision-tree model that classifies breast tumours as benign or malignant.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Be+Vietnam+Pro:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="../../../assets/demo.css">
+<style>
+  :root { --tint: var(--pink); --tint-d: var(--pink-d); }
+  .path li.off { opacity: .45; }
+  .path .ok { color: var(--tint-d); font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="../../../#cancer">← Back to the portfolio</a>
+    <a class="back" href="../">Project folder →</a>
+  </div>
+  <p class="eyebrow">Try the model · Decision tree</p>
+  <h1>🩺 Is this tumour benign or malignant?</h1>
+  <p class="lede">Move the cell measurements and watch the regularised decision tree from the project decide, step by step. It is the same tree (depth 5, entropy split) that scored 94.7% on the validation set.</p>
+
+  <div class="grid">
+    <section class="card" aria-labelledby="in-h">
+      <h2 id="in-h">Cell measurements</h2>
+      <div class="presets" role="group" aria-label="Example patients">
+        <button class="chip" data-preset="bmed" aria-pressed="true">Typical benign</button>
+        <button class="chip" data-preset="mmed" aria-pressed="false">Typical malignant</button>
+        <button class="chip" data-preset="border" aria-pressed="false">Borderline case</button>
+      </div>
+      <div id="fields"><p class="loading">Loading the model…</p></div>
+      <p class="small">Only these 7 of the 30 measurements appear in the tree, so the others cannot change its answer.</p>
+    </section>
+
+    <section class="card sticky" aria-live="polite" aria-labelledby="out-h">
+      <h2 id="out-h">Model answer</h2>
+      <span id="verdict" class="verdict good">…</span>
+      <div class="big" id="prob">–</div>
+      <div class="small" id="leaf"></div>
+      <div class="meter" aria-hidden="true"><b style="left:50%"></b><i id="pin" style="left:0"></i></div>
+      <div class="scale"><span>benign</span><span>50%</span><span>malignant</span></div>
+      <h2 style="margin-top:20px">How the tree decided</h2>
+      <ol class="list path" id="path"></ol>
+    </section>
+  </div>
+
+  <p class="note"><strong>For learning only, not medical advice.</strong> The model was trained on the public Wisconsin breast-cancer dataset (569 tumours, 80/20 split) with scikit-learn and exported unchanged to run in your browser. The probability shown is the share of malignant tumours among training cases that reached the same leaf.</p>
+</div>
+
+<script>
+const NAMES = {
+  "texture_mean": ["Texture (mean)", "Variation in grey levels across the cell nuclei"],
+  "texture_se": ["Texture (std. error)", "How much texture varies between nuclei"],
+  "area_se": ["Area (std. error)", "How much nucleus size varies"],
+  "symmetry_se": ["Symmetry (std. error)", "How much nucleus symmetry varies"],
+  "texture_worst": ["Texture (worst)", "Mean of the 3 most irregular nuclei"],
+  "perimeter_worst": ["Perimeter (worst)", "Mean of the 3 largest nucleus perimeters"],
+  "concave points_worst": ["Concave points (worst)", "Indentations along the nucleus outline, the strongest signal"]
+};
+const fmt = v => Math.abs(v) >= 100 ? v.toFixed(0) : Math.abs(v) >= 1 ? v.toFixed(2) : v.toFixed(4);
+let M, x;
+
+fetch("model.json").then(r => r.json()).then(m => {
+  M = m;
+  x = m.features.map(f => m.stats[f].bmed);
+  const box = document.getElementById("fields");
+  box.innerHTML = "";
+  m.used.forEach(i => {
+    const f = m.features[i], s = m.stats[f], [label, hint] = NAMES[f] || [f, ""];
+    const step = (s.max - s.min) / 400;
+    box.insertAdjacentHTML("beforeend",
+      `<div class="field"><label for="f${i}">${label}</label><output id="o${i}"></output>
+       <input type="range" id="f${i}" min="${s.min}" max="${s.max}" step="${step}" value="${x[i]}">
+       <span class="hint">${hint}</span></div>`);
+    document.getElementById("f" + i).addEventListener("input", e => { x[i] = +e.target.value; clearPreset(); run(); });
+  });
+  run();
+}).catch(() => { document.getElementById("fields").innerHTML = '<p class="loading">The model could not load. Open this page from the published site rather than as a local file.</p>'; });
+
+function setPreset(kind) {
+  if (kind === "border") {
+    x = M.features.map(f => (M.stats[f].bmed + M.stats[f].mmed) / 2);
+  } else x = M.features.map(f => M.stats[f][kind]);
+  M.used.forEach(i => { document.getElementById("f" + i).value = x[i]; });
+  document.querySelectorAll("[data-preset]").forEach(b => b.setAttribute("aria-pressed", b.dataset.preset === kind));
+  run();
+}
+function clearPreset() { document.querySelectorAll("[data-preset]").forEach(b => b.setAttribute("aria-pressed", "false")); }
+document.querySelectorAll("[data-preset]").forEach(b => b.addEventListener("click", () => setPreset(b.dataset.preset)));
+
+function run() {
+  M.used.forEach(i => { document.getElementById("o" + i).textContent = fmt(x[i]); });
+  let n = 0; const steps = [];
+  while (M.left[n] !== -1) {
+    const f = M.feature[n], t = M.threshold[n], goLeft = x[f] <= t;
+    steps.push(`<li><span class="k">${goLeft ? "≤" : "&gt;"} ${fmt(t)}</span><span>${(NAMES[M.features[f]] || [M.features[f]])[0]} is <b>${fmt(x[f])}</b></span></li>`);
+    n = goLeft ? M.left[n] : M.right[n];
+  }
+  const p = M.pmal[n], mal = p >= .5;
+  const v = document.getElementById("verdict");
+  v.textContent = mal ? "Malignant" : "Benign";
+  v.className = "verdict " + (mal ? "bad" : "good");
+  document.getElementById("prob").textContent = Math.round(p * 100) + "% malignant";
+  document.getElementById("leaf").textContent = `Leaf reached after ${steps.length} questions, holding ${M.n[n]} training tumours.`;
+  document.getElementById("pin").style.left = (p * 100) + "%";
+  document.getElementById("path").innerHTML = steps.join("");
+}
+</script>
+</body>
+</html>

@@ -16,6 +16,8 @@
 
 **Original project:** [Finance Group Project.pdf](<./Finance Group Project.pdf>)
 
+**▶ Try the model:** [live demo](https://ttna82.github.io/portfoliodetranthingocanh/projects/03-telecom-churn-prediction/demo/), running in your browser. The exported model and the page are in [`demo/`](demo/).
+
 ## Code
 
 > **✅ Dataset included** in this project's `data/` folder:
