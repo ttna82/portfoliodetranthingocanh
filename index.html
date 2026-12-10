@@ -350,7 +350,7 @@ h1, h2, h3 { font-family: var(--f-display); margin: 0; text-wrap: balance; lette
 <div class="lb" id="lb" role="dialog" aria-modal="true"><button type="button" id="lb-close">✕</button><img id="lb-img" alt=""></div>
 <div class="hint" id="hint"></div>
 
-<script src="assets/content.js"></script>
+<script src="assets/content.js?v=20261210"></script>
 <script>
 (function () {
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -377,7 +377,7 @@ h1, h2, h3 { font-family: var(--f-display); margin: 0; text-wrap: balance; lette
     if (v.type === "podium") {
       return `<div class="visual rv podium" style="--i:2"><button type="button" class="medal" aria-label="${esc(u.medalTip)}">🏆</button><b>${u.pod0}</b><span>${esc(u.pod1)} · ${esc(u.pod2)}</span>
         <div class="tip note">${esc(u.medalTip)}</div>
-        <div class="steps" aria-hidden="true"><i class="me" style="--h:84px">2</i><i style="--h:110px">1</i><i style="--h:60px">3</i></div></div>`;
+        <div class="steps" aria-hidden="true"><i style="--h:84px">2</i><i class="me" style="--h:110px">1</i><i style="--h:60px">3</i></div></div>`;
     }
     if (v.type === "bars") {
       return `<div class="visual rv bars" style="--i:2"><h4>${esc(u.barsTitle)}</h4>
