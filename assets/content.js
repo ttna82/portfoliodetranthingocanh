@@ -52,7 +52,7 @@ window.I18N = {
       k_latency: "full data refresh", k_fields: "fields correct", k_f1: "sentiment macro F1", k_time: "task time",
       pod0: "1<small>st</small>", pod1: "won by MSc AIBA, my programme", pod2: "TBS Datathon 2026",
       barsTitle: "Input: “I love Rome” + autumn city trip", barsUnit: "match",
-      pagesTitle: "8-page Streamlit app", badge: "MSc AI & Business Analytics · High Distinction", ovTitle: "11 projects, pick a flavour 🍡", ovLead: "Filter by skill, then tap a card to jump to it.", f_all: "All", f_bi: "BI & dashboards", f_ml: "Machine learning", f_ai: "AI & NLP", f_auto: "Automation & apps", roles: ["Data Analyst", "BI builder", "Automation fan", "AI explorer"], zoom: "Tap to zoom", close: "Close", medalTip: "Tap the medal 🎉", wave: "Say hi",
+      pagesTitle: "8-page Streamlit app", badge: "MSc AI & Business Analytics · High Distinction", ovTitle: "11 projects, pick a flavour 🍡", ovLead: "Filter by skill, then tap a card to jump to it.", f_all: "All", f_bi: "BI & dashboards", f_ml: "Machine learning", f_ai: "AI & NLP", f_auto: "Automation & apps", roles: ["Data Analyst", "BI builder", "Automation fan", "AI explorer"], zoom: "Tap to zoom", close: "Close", medalTip: "Tap the trophy 🎉", wave: "Say hi",
       pages: ["🏠 Home", "ℹ️ About", "📊 Dashboard", "🔍 Insights", "📉 Attrition analysis", "🤖 Attrition predictor", "🌐 External API", "📈 Visualizations"],
     },
     hero: {
@@ -167,7 +167,7 @@ window.I18N = {
       k_latency: "rafraîchissement complet", k_fields: "champs corrects", k_f1: "F1 macro sentiment", k_time: "temps par tâche",
       pod0: "1<small>er</small>", pod1: "remporté par le MSc AIBA, mon programme", pod2: "Datathon TBS 2026",
       barsTitle: "Entrée : « J’adore Rome » + city trip en automne", barsUnit: "similarité",
-      pagesTitle: "Application Streamlit de 8 pages", badge: "MSc IA & Business Analytics · High Distinction", ovTitle: "11 projets, choisissez votre saveur 🍡", ovLead: "Filtrez par compétence, puis touchez une carte pour y aller.", f_all: "Tous", f_bi: "BI & tableaux de bord", f_ml: "Machine learning", f_ai: "IA & NLP", f_auto: "Automatisation & apps", roles: ["Data Analyst", "Bâtisseuse de BI", "Fan d’automatisation", "Exploratrice de l’IA"], zoom: "Touchez pour agrandir", close: "Fermer", medalTip: "Touchez la médaille 🎉", wave: "Dire bonjour",
+      pagesTitle: "Application Streamlit de 8 pages", badge: "MSc IA & Business Analytics · High Distinction", ovTitle: "11 projets, choisissez votre saveur 🍡", ovLead: "Filtrez par compétence, puis touchez une carte pour y aller.", f_all: "Tous", f_bi: "BI & tableaux de bord", f_ml: "Machine learning", f_ai: "IA & NLP", f_auto: "Automatisation & apps", roles: ["Data Analyst", "Bâtisseuse de BI", "Fan d’automatisation", "Exploratrice de l’IA"], zoom: "Touchez pour agrandir", close: "Fermer", medalTip: "Touchez le trophée 🎉", wave: "Dire bonjour",
       pages: ["🏠 Accueil", "ℹ️ À propos", "📊 Tableau de bord", "🔍 Insights", "📉 Analyse du turnover", "🤖 Prédiction du départ", "🌐 API externe", "📈 Visualisations"],
     },
     hero: {
@@ -282,7 +282,7 @@ window.I18N = {
       k_latency: "làm mới toàn bộ dữ liệu", k_fields: "trường dữ liệu chính xác", k_f1: "macro F1 cảm xúc", k_time: "thời gian mỗi tác vụ",
       pod0: "<small>Hạng</small> 1", pod1: "MSc AIBA, chương trình của tôi, vô địch", pod2: "TBS Datathon 2026",
       barsTitle: "Đầu vào: “Tôi yêu Rome” + du lịch thành phố mùa thu", barsUnit: "tương đồng",
-      pagesTitle: "Ứng dụng Streamlit 8 trang", badge: "MSc AI & Business Analytics · High Distinction", ovTitle: "11 dự án, chọn vị bạn thích 🍡", ovLead: "Lọc theo kỹ năng, rồi chạm vào thẻ để xem chi tiết.", f_all: "Tất cả", f_bi: "BI & dashboard", f_ml: "Học máy", f_ai: "AI & NLP", f_auto: "Tự động hóa & ứng dụng", roles: ["Data Analyst", "Người xây BI", "Mê tự động hóa", "Khám phá AI"], zoom: "Chạm để phóng to", close: "Đóng", medalTip: "Chạm vào huy chương 🎉", wave: "Chào nhé",
+      pagesTitle: "Ứng dụng Streamlit 8 trang", badge: "MSc AI & Business Analytics · High Distinction", ovTitle: "11 dự án, chọn vị bạn thích 🍡", ovLead: "Lọc theo kỹ năng, rồi chạm vào thẻ để xem chi tiết.", f_all: "Tất cả", f_bi: "BI & dashboard", f_ml: "Học máy", f_ai: "AI & NLP", f_auto: "Tự động hóa & ứng dụng", roles: ["Data Analyst", "Người xây BI", "Mê tự động hóa", "Khám phá AI"], zoom: "Chạm để phóng to", close: "Đóng", medalTip: "Chạm vào cúp 🎉", wave: "Chào nhé",
       pages: ["🏠 Trang chủ", "ℹ️ Giới thiệu", "📊 Bảng điều khiển", "🔍 Phát hiện", "📉 Phân tích nghỉ việc", "🤖 Dự đoán nghỉ việc", "🌐 API bên ngoài", "📈 Trực quan hóa"],
     },
     hero: {
