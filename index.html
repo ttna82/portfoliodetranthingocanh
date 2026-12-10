@@ -375,7 +375,7 @@ h1, h2, h3 { font-family: var(--f-display); margin: 0; text-wrap: balance; lette
       return `<div class="visual rv tiltable" style="--i:2"><div class="kpis">${v.items.map(([n, k], i) => `<div class="kpi t-${cols[i]}"><b data-count>${n}</b><span>${esc(u[k])}</span></div>`).join("")}</div></div>`;
     }
     if (v.type === "podium") {
-      return `<div class="visual rv podium" style="--i:2"><button type="button" class="medal" aria-label="${esc(u.medalTip)}">🥈</button><b>${u.pod0}</b><span>${esc(u.pod1)} · ${esc(u.pod2)}</span>
+      return `<div class="visual rv podium" style="--i:2"><button type="button" class="medal" aria-label="${esc(u.medalTip)}">🏆</button><b>${u.pod0}</b><span>${esc(u.pod1)} · ${esc(u.pod2)}</span>
         <div class="tip note">${esc(u.medalTip)}</div>
         <div class="steps" aria-hidden="true"><i class="me" style="--h:84px">2</i><i style="--h:110px">1</i><i style="--h:60px">3</i></div></div>`;
     }
@@ -614,7 +614,7 @@ h1, h2, h3 { font-family: var(--f-display); margin: 0; text-wrap: balance; lette
     const z = e.target.closest("[data-zoom]");
     if (z) { lbImg.src = z.src; lbImg.alt = z.alt; lb.classList.add("open"); document.getElementById("lb-close").focus(); return; }
     const medal = e.target.closest(".medal");
-    if (medal) { const r = medal.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, ["🥈", "🎉", "✨", "📈", "🎊"]); return; }
+    if (medal) { const r = medal.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, ["🏆", "🎉", "✨", "📈", "🎊"]); return; }
     const blob = e.target.closest(".blob");
     if (blob) { blob.classList.remove("spin"); void blob.offsetWidth; blob.classList.add("spin"); return; }
     if (e.target.closest("#wave")) {

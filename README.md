@@ -8,7 +8,7 @@ Data Analyst in Toulouse (BI, automation & AI). Each project below has its own f
 | # | Project | Tools |
 |---|---------|-------|
 | 01 | [📡 Market Intelligence Hub](projects/01-market-intelligence-hub) · Master’s thesis at Skywise (Airbus) | Apps Script, Salesforce, Qlik Sense, Power BI |
-| 02 | [🥈 Credit Risk Datathon](projects/02-datathon-credit-risk) · 2nd of 30+ teams | Python, LightGBM, XGBoost, CatBoost |
+| 02 | [🏆 Credit Risk Datathon](projects/02-datathon-credit-risk) · won by MSc AIBA | Python, LightGBM, XGBoost, CatBoost |
 | 03 | [📞 Telecom Churn Prediction](projects/03-telecom-churn-prediction) | Python, scikit-learn, SMOTE, SHAP |
 | 04 | [🖼️ AI vs Human Image Detector](projects/04-ai-vs-human-images) | Python, scikit-learn, HistGradientBoosting |
 | 05 | [👥 HR Attrition Analytics App](projects/05-hr-attrition-app) | Python, Streamlit, scikit-learn |

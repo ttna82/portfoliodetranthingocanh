@@ -1,4 +1,4 @@
-# 🥈 Credit Risk Datathon
+# 🏆 Credit Risk Datathon
 
 *Competition · TBS Datathon 2026*
 
@@ -10,7 +10,7 @@
 
 **Key findings**
 
-- 2nd place out of 30+ teams
+- TBS Datathon 2026 won by the MSc AI & Business Analytics (AIBA) programme
 
 _Competition work; no public file. Source: CV._
 
